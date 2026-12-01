@@ -1,0 +1,38 @@
+{
+ "source": {
+  "width": 1920,
+  "height": 1080,
+  "fps": "30/1",
+  "frames": 1800,
+  "audio": true,
+  "duration": 60.0
+ },
+ "output": {
+  "width": 3840,
+  "height": 2160,
+  "fps": "30/1",
+  "frames": 1800,
+  "audio": true,
+  "duration": 60.0
+ },
+ "decode_errors": "",
+ "settings": {
+  "upscaling_mode": "2x (Performance)",
+  "nr_preset": "Default",
+  "nr_style": "Cinematic",
+  "nr_intensity": 0.6,
+  "local_tone_strength": 1.0,
+  "local_structure_strength": 1.0,
+  "skin_structure_strength": 1.0,
+  "automatic_mask": true,
+  "dlss_model_preset": "M",
+  "motion": "auto",
+  "scene_change_threshold": 0.24,
+  "warmup_frames": 0,
+  "runtime_dir": ""
+ },
+ "prompt_id": "3d04c811-1abe-4549-85ac-f25e5dbdc6fd",
+ "seconds": 328,
+ "method": "Final EEVEE 1920x804 render letterboxed to 1920x1080, edited, then DLSS 5 node 2x (Performance) Cinematic 0.6, preset M -> 3840x2160. Upscaled, not native 4K.",
+ "verified": true
+}

@@ -1,0 +1,341 @@
+{
+  "in_video": {
+    "class_type": "LoadVideo",
+    "inputs": {
+      "file": "hah_man_previz.mp4"
+    },
+    "is_changed": [
+      1789045320.5515282
+    ]
+  },
+  "in_comps": {
+    "class_type": "GetVideoComponents",
+    "inputs": {
+      "video": [
+        "in_video",
+        0
+      ]
+    }
+  },
+  "in_trim": {
+    "class_type": "ImageFromBatch",
+    "inputs": {
+      "image": [
+        "in_comps",
+        0
+      ],
+      "batch_index": 0,
+      "length": 73
+    }
+  },
+  "in_first": {
+    "class_type": "ImageFromBatch",
+    "inputs": {
+      "image": [
+        "in_comps",
+        0
+      ],
+      "batch_index": 0,
+      "length": 1
+    }
+  },
+  "sf_ext_img": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "FLUX_SF_hahman.png"
+    },
+    "is_changed": [
+      "553867821f39bf22543b1f8fe49dc20afde201c93b0e9ef74ab547926a9ad224"
+    ]
+  },
+  "sf_to_h3": {
+    "class_type": "ResizeImageMaskNode",
+    "inputs": {
+      "input": [
+        "sf_ext_img",
+        0
+      ],
+      "resize_type": "scale dimensions",
+      "scale_method": "lanczos",
+      "resize_type.width": 1344,
+      "resize_type.height": 768,
+      "resize_type.crop": "center"
+    }
+  },
+  "m_unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "MiniMax_H3_FL2VA_pruned_nvfp4.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "m_lora": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "model": [
+        "m_unet",
+        0
+      ],
+      "lora_name": "minimax_h3_fl2v_turbo_4step_v1.0_768p_comfyui_bf16.safetensors",
+      "strength_model": 1.0
+    }
+  },
+  "m_clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+      "type": "minimax",
+      "device": "default"
+    }
+  },
+  "m_vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_video_vae_fp16.safetensors"
+    }
+  },
+  "m_avae": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+    }
+  },
+  "m_patch": {
+    "class_type": "ModelPatchLoader",
+    "inputs": {
+      "name": "minimax_h3_fun_controlnet_union_pruned_int8_convrot.safetensors"
+    }
+  },
+  "ctl_da3m": {
+    "class_type": "LoadDA3Model",
+    "inputs": {
+      "model_name": "depth_anything_3_mono_large.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "ctl_da3": {
+    "class_type": "DA3Inference",
+    "inputs": {
+      "da3_model": [
+        "ctl_da3m",
+        0
+      ],
+      "image": [
+        "in_trim",
+        0
+      ],
+      "resolution": 504,
+      "resize_method": "upper_bound_resize",
+      "mode": "mono"
+    }
+  },
+  "ctl_depth_img": {
+    "class_type": "DA3Render",
+    "inputs": {
+      "da3_geometry": [
+        "ctl_da3",
+        0
+      ],
+      "output": "depth",
+      "output.normalization": "v2_style",
+      "output.apply_sky_clip": false
+    }
+  },
+  "ctl_resize": {
+    "class_type": "ResizeImageMaskNode",
+    "inputs": {
+      "input": [
+        "ctl_depth_img",
+        0
+      ],
+      "resize_type": "scale dimensions",
+      "scale_method": "lanczos",
+      "resize_type.width": 1344,
+      "resize_type.height": 768,
+      "resize_type.crop": "center"
+    }
+  },
+  "ctl_apply": {
+    "class_type": "MiniMaxH3FunControlNetApply",
+    "inputs": {
+      "model": [
+        "m_lora",
+        0
+      ],
+      "model_patch": [
+        "m_patch",
+        0
+      ],
+      "vae": [
+        "m_vae",
+        0
+      ],
+      "strength": 1.0,
+      "start_percent": 0.0,
+      "end_percent": 1.0,
+      "control_video": [
+        "ctl_resize",
+        0
+      ]
+    }
+  },
+  "ctl_preview": {
+    "class_type": "PreviewImage",
+    "inputs": {
+      "images": [
+        "ctl_resize",
+        0
+      ]
+    }
+  },
+  "s_i2v": {
+    "class_type": "MiniMaxH3ImageToVideo",
+    "inputs": {
+      "clip": [
+        "m_clip",
+        0
+      ],
+      "vae": [
+        "m_vae",
+        0
+      ],
+      "prompt": "integrated_multimodal_description: [Shot 1] Live-action, cinematic. Cinematic live-action footage of real people in a real underground nightclub corridor, shot on a digital cinema camera with a 28mm lens, high ISO fine grain. Raw concrete walls and ceiling washed in deep red light, a low concrete beam overhead, thin white LED tube lights mounted on the ceiling at an angle, thick haze catching the light, wet floor reflecting red. On the far wall a large hand-painted white line-art mural: a single open human eye drawn inside a triangle, rays radiating from the triangle, and the word PANDEMONIUM painted in white capital letters below it. Every white mannequin figure in the guide video is a real standing person. On the left three friends stand close together facing each other: a young woman with long dark hair in a black slip dress, a man in a dark denim jacket, and a man in a black hoodie, all holding plastic drink cups, talking and laughing, faces lit red. On the right two more friends stand close together against the wall, a woman in a black leather jacket and a man in a dark t-shirt. A tall man in a black bomber jacket walks slowly from the back toward the camera on the right, looking straight into the lens with a calm expression. Natural human faces and bodies, natural proportions, the mural text stays exactly PANDEMONIUM. One continuous shot, the camera holds nearly still at eye height with a very subtle handheld drift. Very dark exposure, only the red light, skin, faces and the white mural read, deep blacks, red monochrome palette, natural motion blur, photorealistic skin and fabric, documentary nightclub feel, 24fps.\n\noverall_soundscape: Deep cave ambience, distant water drips echoing off stone, a low hollow wind moving through the cavern.\n\nnon_diegetic_music: N/A",
+      "width": 1344,
+      "height": 768,
+      "length": 73,
+      "first_frame": [
+        "sf_to_h3",
+        0
+      ]
+    }
+  },
+  "s_guider": {
+    "class_type": "BasicGuider",
+    "inputs": {
+      "model": [
+        "ctl_apply",
+        0
+      ],
+      "conditioning": [
+        "s_i2v",
+        0
+      ]
+    }
+  },
+  "s_ksel": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+      "sampler_name": "res_multistep"
+    }
+  },
+  "s_sched": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+      "model": [
+        "ctl_apply",
+        0
+      ],
+      "scheduler": "simple",
+      "steps": 4,
+      "denoise": 1.0
+    }
+  },
+  "s_noise": {
+    "class_type": "RandomNoise",
+    "inputs": {
+      "noise_seed": 61
+    }
+  },
+  "s_sample": {
+    "class_type": "SamplerCustomAdvanced",
+    "inputs": {
+      "noise": [
+        "s_noise",
+        0
+      ],
+      "guider": [
+        "s_guider",
+        0
+      ],
+      "sampler": [
+        "s_ksel",
+        0
+      ],
+      "sigmas": [
+        "s_sched",
+        0
+      ],
+      "latent_image": [
+        "s_i2v",
+        1
+      ]
+    }
+  },
+  "o_dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "s_sample",
+        0
+      ],
+      "vae": [
+        "m_vae",
+        0
+      ]
+    }
+  },
+  "o_adec": {
+    "class_type": "VAEDecodeAudio",
+    "inputs": {
+      "samples": [
+        "s_sample",
+        0
+      ],
+      "vae": [
+        "m_avae",
+        0
+      ]
+    }
+  },
+  "o_grain": {
+    "class_type": "RSFilmGrain",
+    "inputs": {
+      "images": [
+        "o_dec",
+        0
+      ],
+      "intensity": 0.05,
+      "grain_size": 1.5,
+      "color_amount": 0.3,
+      "highlight_protection": 0.5,
+      "seed": 0
+    }
+  },
+  "o_video": {
+    "class_type": "CreateVideo",
+    "inputs": {
+      "images": [
+        "o_grain",
+        0
+      ],
+      "audio": [
+        "o_adec",
+        0
+      ],
+      "fps": 24.0,
+      "bit_depth": 8
+    }
+  },
+  "o_save": {
+    "class_type": "SaveVideo",
+    "inputs": {
+      "video": [
+        "o_video",
+        0
+      ],
+      "filename_prefix": "blender_h3/da3/hahman",
+      "format": "auto",
+      "codec": "auto"
+    }
+  }
+}

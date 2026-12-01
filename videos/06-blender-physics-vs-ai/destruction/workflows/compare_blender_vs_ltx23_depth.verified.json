@@ -1,0 +1,23 @@
+{
+  "width": 1920,
+  "height": 540,
+  "frames": 120,
+  "fps": 24.0,
+  "duration": 5.0,
+  "decode": "passed",
+  "panels": 2,
+  "panelSize": [
+    960,
+    540
+  ],
+  "sources": [
+    {
+      "label": "Blender source",
+      "filename": "concrete_wall_5s.mp4"
+    },
+    {
+      "label": "LTX2.3 / depth control",
+      "filename": "ltx23_depth.mp4"
+    }
+  ]
+}

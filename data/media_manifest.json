@@ -1,0 +1,2036 @@
+[
+  {
+    "source_file": "Car_Grey_wb_169.mp4",
+    "sha256": "558748315f95cb527bf39ef3d2541124261579b35e50810fa87e0145d206011b",
+    "kind": "video",
+    "width": 1920,
+    "height": 1080,
+    "frames": 81,
+    "fps": "24/1",
+    "duration_seconds": 3.375,
+    "audio_stream": true
+  },
+  {
+    "source_file": "Lion_Grey_wb_169.mp4",
+    "sha256": "ba3faa5f212f29433ed3906421ddfc301d98dc0d15392c8024566326e4c23c09",
+    "kind": "video",
+    "width": 1920,
+    "height": 1080,
+    "frames": 81,
+    "fps": "24/1",
+    "duration_seconds": 3.375,
+    "audio_stream": false
+  },
+  {
+    "source_file": "blender__gen3d__turntable_hy20mv_dragon_0001-0072.mp4",
+    "sha256": "f71c56b6c42c37b29d9ab5a793bb3d3b30568cda56028452a9b5b9489b2de0ce",
+    "kind": "video",
+    "width": 1280,
+    "height": 720,
+    "frames": 72,
+    "fps": "24/1",
+    "duration_seconds": 3.0,
+    "audio_stream": false
+  },
+  {
+    "source_file": "blender_h3__da3__cafeman_00001_.mp4",
+    "sha256": "0cc7f71aa02a87270020934c5c4e5d92a8b7ce941a2219d838c5bf889e041748",
+    "kind": "video",
+    "width": 1344,
+    "height": 768,
+    "frames": 73,
+    "fps": "24/1",
+    "duration_seconds": 3.041667,
+    "audio_stream": true,
+    "original_graph_sha256_canonical": "21aad0dbec98f7c31b2d76214507463eb02ba014a0621af842800dd8c7815c9a",
+    "workflow": "workflows/api/blender_h3__da3__cafeman_00001_.api.json",
+    "exported_graph_sha256_canonical": "21aad0dbec98f7c31b2d76214507463eb02ba014a0621af842800dd8c7815c9a",
+    "export_changes": [],
+    "node_count": 29,
+    "model_filenames": [
+      "MiniMax_H3_FL2VA_pruned_nvfp4.safetensors",
+      "depth_anything_3_mono_large.safetensors",
+      "minimax_h3_audio_vae_fp32.safetensors",
+      "minimax_h3_fl2v_turbo_4step_v1.0_768p_comfyui_bf16.safetensors",
+      "minimax_h3_fun_controlnet_union_pruned_int8_convrot.safetensors",
+      "minimax_h3_video_vae_fp16.safetensors",
+      "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors"
+    ],
+    "media_inputs": [
+      {
+        "node": "in_video",
+        "class_type": "LoadVideo",
+        "inputs": {
+          "file": "cafe_man_previz.mp4"
+        }
+      },
+      {
+        "node": "sf_ext_img",
+        "class_type": "LoadImage",
+        "inputs": {
+          "image": "FLUX_SF_cafeman.png"
+        }
+      }
+    ],
+    "preprocessing_nodes_present": [
+      "DA3Inference"
+    ],
+    "samplers": [
+      {
+        "node": "s_ksel",
+        "class_type": "KSamplerSelect",
+        "inputs": {
+          "sampler_name": "res_multistep"
+        }
+      },
+      {
+        "node": "s_sched",
+        "class_type": "BasicScheduler",
+        "inputs": {
+          "model": [
+            "ctl_apply",
+            0
+          ],
+          "scheduler": "simple",
+          "steps": 4,
+          "denoise": 1.0
+        }
+      },
+      {
+        "node": "s_noise",
+        "class_type": "RandomNoise",
+        "inputs": {
+          "noise_seed": 61
+        }
+      }
+    ]
+  },
+  {
+    "source_file": "blender_h3__da3__hahman_00001_.mp4",
+    "sha256": "72816bdcb4db095ced0cba3e6367a29769845123f5b75667d2a5a1767bd44d4a",
+    "kind": "video",
+    "width": 1344,
+    "height": 768,
+    "frames": 73,
+    "fps": "24/1",
+    "duration_seconds": 3.041667,
+    "audio_stream": true,
+    "original_graph_sha256_canonical": "9ddb715d49817d6865c6355d30c5ceb1a96555516191147c4d6c39a955086b64",
+    "workflow": "workflows/api/blender_h3__da3__hahman_00001_.api.json",
+    "exported_graph_sha256_canonical": "9ddb715d49817d6865c6355d30c5ceb1a96555516191147c4d6c39a955086b64",
+    "export_changes": [],
+    "node_count": 29,
+    "model_filenames": [
+      "MiniMax_H3_FL2VA_pruned_nvfp4.safetensors",
+      "depth_anything_3_mono_large.safetensors",
+      "minimax_h3_audio_vae_fp32.safetensors",
+      "minimax_h3_fl2v_turbo_4step_v1.0_768p_comfyui_bf16.safetensors",
+      "minimax_h3_fun_controlnet_union_pruned_int8_convrot.safetensors",
+      "minimax_h3_video_vae_fp16.safetensors",
+      "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors"
+    ],
+    "media_inputs": [
+      {
+        "node": "in_video",
+        "class_type": "LoadVideo",
+        "inputs": {
+          "file": "hah_man_previz.mp4"
+        }
+      },
+      {
+        "node": "sf_ext_img",
+        "class_type": "LoadImage",
+        "inputs": {
+          "image": "FLUX_SF_hahman.png"
+        }
+      }
+    ],
+    "preprocessing_nodes_present": [
+      "DA3Inference"
+    ],
+    "samplers": [
+      {
+        "node": "s_ksel",
+        "class_type": "KSamplerSelect",
+        "inputs": {
+          "sampler_name": "res_multistep"
+        }
+      },
+      {
+        "node": "s_sched",
+        "class_type": "BasicScheduler",
+        "inputs": {
+          "model": [
+            "ctl_apply",
+            0
+          ],
+          "scheduler": "simple",
+          "steps": 4,
+          "denoise": 1.0
+        }
+      },
+      {
+        "node": "s_noise",
+        "class_type": "RandomNoise",
+        "inputs": {
+          "noise_seed": 61
+        }
+      }
+    ]
+  },
+  {
+    "source_file": "blender_h3__da3__lion_00001_.mp4",
+    "sha256": "e061b8839b19dea6c4145acb9d1c8cf431bcad556505f523b02b5a37f8f74185",
+    "kind": "video",
+    "width": 1344,
+    "height": 768,
+    "frames": 73,
+    "fps": "24/1",
+    "duration_seconds": 3.041667,
+    "audio_stream": true,
+    "original_graph_sha256_canonical": "0c821a1b0881566ce0d9a87200c4f0c9e00c889bc418bf08e7619a3727ea86b4",
+    "workflow": "workflows/api/blender_h3__da3__lion_00001_.api.json",
+    "exported_graph_sha256_canonical": "0c821a1b0881566ce0d9a87200c4f0c9e00c889bc418bf08e7619a3727ea86b4",
+    "export_changes": [],
+    "node_count": 29,
+    "model_filenames": [
+      "MiniMax_H3_FL2VA_pruned_nvfp4.safetensors",
+      "depth_anything_3_mono_large.safetensors",
+      "minimax_h3_audio_vae_fp32.safetensors",
+      "minimax_h3_fl2v_turbo_4step_v1.0_768p_comfyui_bf16.safetensors",
+      "minimax_h3_fun_controlnet_union_pruned_int8_convrot.safetensors",
+      "minimax_h3_video_vae_fp16.safetensors",
+      "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors"
+    ],
+    "media_inputs": [
+      {
+        "node": "in_video",
+        "class_type": "LoadVideo",
+        "inputs": {
+          "file": "Lion_Grey_wb_169.mp4"
+        }
+      },
+      {
+        "node": "sf_ext_img",
+        "class_type": "LoadImage",
+        "inputs": {
+          "image": "FLUX_SF_lion.png"
+        }
+      }
+    ],
+    "preprocessing_nodes_present": [
+      "DA3Inference"
+    ],
+    "samplers": [
+      {
+        "node": "s_ksel",
+        "class_type": "KSamplerSelect",
+        "inputs": {
+          "sampler_name": "res_multistep"
+        }
+      },
+      {
+        "node": "s_sched",
+        "class_type": "BasicScheduler",
+        "inputs": {
+          "model": [
+            "ctl_apply",
+            0
+          ],
+          "scheduler": "simple",
+          "steps": 4,
+          "denoise": 1.0
+        }
+      },
+      {
+        "node": "s_noise",
+        "class_type": "RandomNoise",
+        "inputs": {
+          "noise_seed": 61
+        }
+      }
+    ]
+  },
+  {
+    "source_file": "blender_h3__da3__ue1_00001_.mp4",
+    "sha256": "746684bea7c245bb50fac76494e076767be9e8a769379fed4c773a778e70e609",
+    "kind": "video",
+    "width": 1344,
+    "height": 576,
+    "frames": 39,
+    "fps": "24/1",
+    "duration_seconds": 1.625,
+    "audio_stream": true,
+    "original_graph_sha256_canonical": "f2c5c7a6682c4bd9c99145eaf1211bc0afdc5de4c0d2e0f7d7858ebb0f9b6476",
+    "workflow": "workflows/api/blender_h3__da3__ue1_00001_.api.json",
+    "exported_graph_sha256_canonical": "f2c5c7a6682c4bd9c99145eaf1211bc0afdc5de4c0d2e0f7d7858ebb0f9b6476",
+    "export_changes": [],
+    "node_count": 29,
+    "model_filenames": [
+      "MiniMax_H3_FL2VA_pruned_nvfp4.safetensors",
+      "depth_anything_3_mono_large.safetensors",
+      "minimax_h3_audio_vae_fp32.safetensors",
+      "minimax_h3_fl2v_turbo_4step_v1.0_768p_comfyui_bf16.safetensors",
+      "minimax_h3_fun_controlnet_union_pruned_int8_convrot.safetensors",
+      "minimax_h3_video_vae_fp16.safetensors",
+      "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors"
+    ],
+    "media_inputs": [
+      {
+        "node": "in_video",
+        "class_type": "LoadVideo",
+        "inputs": {
+          "file": "ue_fight_s1_41.mp4"
+        }
+      },
+      {
+        "node": "sf_ext_img",
+        "class_type": "LoadImage",
+        "inputs": {
+          "image": "FLUX_SF_ue1.png"
+        }
+      }
+    ],
+    "preprocessing_nodes_present": [
+      "DA3Inference"
+    ],
+    "samplers": [
+      {
+        "node": "s_ksel",
+        "class_type": "KSamplerSelect",
+        "inputs": {
+          "sampler_name": "res_multistep"
+        }
+      },
+      {
+        "node": "s_sched",
+        "class_type": "BasicScheduler",
+        "inputs": {
+          "model": [
+            "ctl_apply",
+            0
+          ],
+          "scheduler": "simple",
+          "steps": 4,
+          "denoise": 1.0
+        }
+      },
+      {
+        "node": "s_noise",
+        "class_type": "RandomNoise",
+        "inputs": {
+          "noise_seed": 61
+        }
+      }
+    ]
+  },
+  {
+    "source_file": "blender_h3__da3__ue2c_00001_.mp4",
+    "sha256": "a61652fd1269c3a462cccf179016f81b9123bdea36dc4d93af0a10ab6e50f38a",
+    "kind": "video",
+    "width": 1344,
+    "height": 576,
+    "frames": 39,
+    "fps": "24/1",
+    "duration_seconds": 1.625,
+    "audio_stream": true,
+    "original_graph_sha256_canonical": "5d4a03a9453de63dda938074b67f60b32b2c4b890be651d95d7d299b2d26b448",
+    "workflow": "workflows/api/blender_h3__da3__ue2c_00001_.api.json",
+    "exported_graph_sha256_canonical": "5d4a03a9453de63dda938074b67f60b32b2c4b890be651d95d7d299b2d26b448",
+    "export_changes": [],
+    "node_count": 29,
+    "model_filenames": [
+      "MiniMax_H3_FL2VA_pruned_nvfp4.safetensors",
+      "depth_anything_3_mono_large.safetensors",
+      "minimax_h3_audio_vae_fp32.safetensors",
+      "minimax_h3_fl2v_turbo_4step_v1.0_768p_comfyui_bf16.safetensors",
+      "minimax_h3_fun_controlnet_union_pruned_int8_convrot.safetensors",
+      "minimax_h3_video_vae_fp16.safetensors",
+      "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors"
+    ],
+    "media_inputs": [
+      {
+        "node": "in_video",
+        "class_type": "LoadVideo",
+        "inputs": {
+          "file": "ue_fight_s2_41.mp4"
+        }
+      },
+      {
+        "node": "sf_ext_img",
+        "class_type": "LoadImage",
+        "inputs": {
+          "image": "FLUX_SF_ue2c.png"
+        }
+      }
+    ],
+    "preprocessing_nodes_present": [
+      "DA3Inference"
+    ],
+    "samplers": [
+      {
+        "node": "s_ksel",
+        "class_type": "KSamplerSelect",
+        "inputs": {
+          "sampler_name": "res_multistep"
+        }
+      },
+      {
+        "node": "s_sched",
+        "class_type": "BasicScheduler",
+        "inputs": {
+          "model": [
+            "ctl_apply",
+            0
+          ],
+          "scheduler": "simple",
+          "steps": 4,
+          "denoise": 1.0
+        }
+      },
+      {
+        "node": "s_noise",
+        "class_type": "RandomNoise",
+        "inputs": {
+          "noise_seed": 61
+        }
+      }
+    ]
+  },
+  {
+    "source_file": "blender_ltx25__flux__lion_00001_.mp4",
+    "sha256": "e40be0ba2e217332531c153d1645546342931276a81e489f9c9eac538f5feae7",
+    "kind": "video",
+    "width": 1920,
+    "height": 1024,
+    "frames": 81,
+    "fps": "24/1",
+    "duration_seconds": 3.375,
+    "audio_stream": true,
+    "original_graph_sha256_canonical": "5f668f0c7db6a0bb83ebb861f07b16f079809f5226d5ea2f74e2fd2e54df9ece",
+    "workflow": "workflows/api/blender_ltx25__flux__lion_00001_.api.json",
+    "exported_graph_sha256_canonical": "5f668f0c7db6a0bb83ebb861f07b16f079809f5226d5ea2f74e2fd2e54df9ece",
+    "export_changes": [],
+    "node_count": 64,
+    "model_filenames": [
+      "dw-ll_ucoco_384_bs5.torchscript.pt",
+      "gemma4-12b-with-proj-ltx-2.5-nvfp4.safetensors",
+      "gemma4_e2b_it_int8_convrot.safetensors",
+      "ltx-2.3-22b-ic-lora-union-control-ref0.5.safetensors",
+      "ltx-2.5-22b-distilled-transformer-nvfp4.safetensors",
+      "ltx-2.5-audio-vae-bf16.safetensors",
+      "ltx-2.5-latent-spatial-upscaler-x2-bf16-1.0.safetensors",
+      "ltx-2.5-video-vae-bf16.safetensors",
+      "video_depth_anything_vits.pth",
+      "yolox_l.onnx"
+    ],
+    "media_inputs": [
+      {
+        "node": "2004",
+        "class_type": "LoadImage",
+        "inputs": {
+          "image": "FLUX_SF_lion.png"
+        }
+      },
+      {
+        "node": "5001",
+        "class_type": "LoadVideo",
+        "inputs": {
+          "file": "Lion_Grey_wb_169.mp4"
+        }
+      }
+    ],
+    "preprocessing_nodes_present": [
+      "DWPreprocessor",
+      "VideoDepthAnythingProcess"
+    ],
+    "samplers": [
+      {
+        "node": "5516:4832",
+        "class_type": "RandomNoise",
+        "inputs": {
+          "noise_seed": 7
+        }
+      },
+      {
+        "node": "5516:4831",
+        "class_type": "KSamplerSelect",
+        "inputs": {
+          "sampler_name": "euler_ancestral"
+        }
+      },
+      {
+        "node": "5516:4984",
+        "class_type": "ManualSigmas",
+        "inputs": {
+          "sigmas": "1.0, 0.99375, 0.9875, 0.98125, 0.975, 0.909375, 0.725, 0.421875, 0.0"
+        }
+      },
+      {
+        "node": "5517:4985",
+        "class_type": "ManualSigmas",
+        "inputs": {
+          "sigmas": "0.85, 0.7250, 0.4219, 0.0"
+        }
+      },
+      {
+        "node": "5517:4976",
+        "class_type": "KSamplerSelect",
+        "inputs": {
+          "sampler_name": "euler"
+        }
+      },
+      {
+        "node": "5517:4967",
+        "class_type": "RandomNoise",
+        "inputs": {
+          "noise_seed": 7
+        }
+      }
+    ]
+  },
+  {
+    "source_file": "blender_ltx25__flux__porsche_00001_.mp4",
+    "sha256": "b6f5d962fa4b798b49327a93029d49f1f365f5ff2c24b79307168cd508a95906",
+    "kind": "video",
+    "width": 1920,
+    "height": 1024,
+    "frames": 81,
+    "fps": "24/1",
+    "duration_seconds": 3.375,
+    "audio_stream": true,
+    "original_graph_sha256_canonical": "61b26e69fc5432415dfa7706bcfc20499368d01168d1f1ae9bb4ede35feb20e0",
+    "workflow": "workflows/api/blender_ltx25__flux__porsche_00001_.api.json",
+    "exported_graph_sha256_canonical": "61b26e69fc5432415dfa7706bcfc20499368d01168d1f1ae9bb4ede35feb20e0",
+    "export_changes": [],
+    "node_count": 64,
+    "model_filenames": [
+      "dw-ll_ucoco_384_bs5.torchscript.pt",
+      "gemma4-12b-with-proj-ltx-2.5-nvfp4.safetensors",
+      "gemma4_e2b_it_int8_convrot.safetensors",
+      "ltx-2.3-22b-ic-lora-union-control-ref0.5.safetensors",
+      "ltx-2.5-22b-distilled-transformer-nvfp4.safetensors",
+      "ltx-2.5-audio-vae-bf16.safetensors",
+      "ltx-2.5-latent-spatial-upscaler-x2-bf16-1.0.safetensors",
+      "ltx-2.5-video-vae-bf16.safetensors",
+      "video_depth_anything_vits.pth",
+      "yolox_l.onnx"
+    ],
+    "media_inputs": [
+      {
+        "node": "2004",
+        "class_type": "LoadImage",
+        "inputs": {
+          "image": "FLUX_SF_porsche.png"
+        }
+      },
+      {
+        "node": "5001",
+        "class_type": "LoadVideo",
+        "inputs": {
+          "file": "Car_Grey_wb_169.mp4"
+        }
+      }
+    ],
+    "preprocessing_nodes_present": [
+      "DWPreprocessor",
+      "VideoDepthAnythingProcess"
+    ],
+    "samplers": [
+      {
+        "node": "5516:4832",
+        "class_type": "RandomNoise",
+        "inputs": {
+          "noise_seed": 7
+        }
+      },
+      {
+        "node": "5516:4831",
+        "class_type": "KSamplerSelect",
+        "inputs": {
+          "sampler_name": "euler_ancestral"
+        }
+      },
+      {
+        "node": "5516:4984",
+        "class_type": "ManualSigmas",
+        "inputs": {
+          "sigmas": "1.0, 0.99375, 0.9875, 0.98125, 0.975, 0.909375, 0.725, 0.421875, 0.0"
+        }
+      },
+      {
+        "node": "5517:4985",
+        "class_type": "ManualSigmas",
+        "inputs": {
+          "sigmas": "0.85, 0.7250, 0.4219, 0.0"
+        }
+      },
+      {
+        "node": "5517:4976",
+        "class_type": "KSamplerSelect",
+        "inputs": {
+          "sampler_name": "euler"
+        }
+      },
+      {
+        "node": "5517:4967",
+        "class_type": "RandomNoise",
+        "inputs": {
+          "noise_seed": 7
+        }
+      }
+    ]
+  },
+  {
+    "source_file": "blender_ltx25__flux_da3__cafeman_00001_.mp4",
+    "sha256": "66cf66077a9249a401059910325a94eb2d7c13801dc92bd077cbfb831547001d",
+    "kind": "video",
+    "width": 1920,
+    "height": 1024,
+    "frames": 81,
+    "fps": "30/1",
+    "duration_seconds": 2.7,
+    "audio_stream": true,
+    "original_graph_sha256_canonical": "e7b6737f56eb7d28230abd90f8da48f7d705de88679200ee6e1aca467022ca4f",
+    "workflow": "workflows/api/blender_ltx25__flux_da3__cafeman_00001_.api.json",
+    "exported_graph_sha256_canonical": "e7b6737f56eb7d28230abd90f8da48f7d705de88679200ee6e1aca467022ca4f",
+    "export_changes": [],
+    "node_count": 64,
+    "model_filenames": [
+      "depth_anything_3_mono_large.safetensors",
+      "dw-ll_ucoco_384_bs5.torchscript.pt",
+      "gemma4-12b-with-proj-ltx-2.5-nvfp4.safetensors",
+      "gemma4_e2b_it_int8_convrot.safetensors",
+      "ltx-2.3-22b-ic-lora-union-control-ref0.5.safetensors",
+      "ltx-2.5-22b-distilled-transformer-nvfp4.safetensors",
+      "ltx-2.5-audio-vae-bf16.safetensors",
+      "ltx-2.5-latent-spatial-upscaler-x2-bf16-1.0.safetensors",
+      "ltx-2.5-video-vae-bf16.safetensors",
+      "yolox_l.onnx"
+    ],
+    "media_inputs": [
+      {
+        "node": "2004",
+        "class_type": "LoadImage",
+        "inputs": {
+          "image": "FLUX_SF_cafeman.png"
+        }
+      },
+      {
+        "node": "5001",
+        "class_type": "LoadVideo",
+        "inputs": {
+          "file": "cafe_man_previz.mp4"
+        }
+      }
+    ],
+    "preprocessing_nodes_present": [
+      "DA3Inference",
+      "DWPreprocessor"
+    ],
+    "samplers": [
+      {
+        "node": "5516:4832",
+        "class_type": "RandomNoise",
+        "inputs": {
+          "noise_seed": 7
+        }
+      },
+      {
+        "node": "5516:4831",
+        "class_type": "KSamplerSelect",
+        "inputs": {
+          "sampler_name": "euler_ancestral"
+        }
+      },
+      {
+        "node": "5516:4984",
+        "class_type": "ManualSigmas",
+        "inputs": {
+          "sigmas": "1.0, 0.99375, 0.9875, 0.98125, 0.975, 0.909375, 0.725, 0.421875, 0.0"
+        }
+      },
+      {
+        "node": "5517:4985",
+        "class_type": "ManualSigmas",
+        "inputs": {
+          "sigmas": "0.85, 0.7250, 0.4219, 0.0"
+        }
+      },
+      {
+        "node": "5517:4976",
+        "class_type": "KSamplerSelect",
+        "inputs": {
+          "sampler_name": "euler"
+        }
+      },
+      {
+        "node": "5517:4967",
+        "class_type": "RandomNoise",
+        "inputs": {
+          "noise_seed": 7
+        }
+      }
+    ]
+  },
+  {
+    "source_file": "blender_ltx25__flux_da3__hahman_00001_.mp4",
+    "sha256": "23a03b764304a9cad9467622a8108ae6323600b0c6745353b26c29dda06fed92",
+    "kind": "video",
+    "width": 1920,
+    "height": 1024,
+    "frames": 81,
+    "fps": "30/1",
+    "duration_seconds": 2.7,
+    "audio_stream": true,
+    "original_graph_sha256_canonical": "bc521a057e58789e154dbc6d04c6b336e3a19ee57fb9407d533802842eb9cf53",
+    "workflow": "workflows/api/blender_ltx25__flux_da3__hahman_00001_.api.json",
+    "exported_graph_sha256_canonical": "bc521a057e58789e154dbc6d04c6b336e3a19ee57fb9407d533802842eb9cf53",
+    "export_changes": [],
+    "node_count": 64,
+    "model_filenames": [
+      "depth_anything_3_mono_large.safetensors",
+      "dw-ll_ucoco_384_bs5.torchscript.pt",
+      "gemma4-12b-with-proj-ltx-2.5-nvfp4.safetensors",
+      "gemma4_e2b_it_int8_convrot.safetensors",
+      "ltx-2.3-22b-ic-lora-union-control-ref0.5.safetensors",
+      "ltx-2.5-22b-distilled-transformer-nvfp4.safetensors",
+      "ltx-2.5-audio-vae-bf16.safetensors",
+      "ltx-2.5-latent-spatial-upscaler-x2-bf16-1.0.safetensors",
+      "ltx-2.5-video-vae-bf16.safetensors",
+      "yolox_l.onnx"
+    ],
+    "media_inputs": [
+      {
+        "node": "2004",
+        "class_type": "LoadImage",
+        "inputs": {
+          "image": "FLUX_SF_hahman.png"
+        }
+      },
+      {
+        "node": "5001",
+        "class_type": "LoadVideo",
+        "inputs": {
+          "file": "hah_man_previz.mp4"
+        }
+      }
+    ],
+    "preprocessing_nodes_present": [
+      "DA3Inference",
+      "DWPreprocessor"
+    ],
+    "samplers": [
+      {
+        "node": "5516:4832",
+        "class_type": "RandomNoise",
+        "inputs": {
+          "noise_seed": 7
+        }
+      },
+      {
+        "node": "5516:4831",
+        "class_type": "KSamplerSelect",
+        "inputs": {
+          "sampler_name": "euler_ancestral"
+        }
+      },
+      {
+        "node": "5516:4984",
+        "class_type": "ManualSigmas",
+        "inputs": {
+          "sigmas": "1.0, 0.99375, 0.9875, 0.98125, 0.975, 0.909375, 0.725, 0.421875, 0.0"
+        }
+      },
+      {
+        "node": "5517:4985",
+        "class_type": "ManualSigmas",
+        "inputs": {
+          "sigmas": "0.85, 0.7250, 0.4219, 0.0"
+        }
+      },
+      {
+        "node": "5517:4976",
+        "class_type": "KSamplerSelect",
+        "inputs": {
+          "sampler_name": "euler"
+        }
+      },
+      {
+        "node": "5517:4967",
+        "class_type": "RandomNoise",
+        "inputs": {
+          "noise_seed": 7
+        }
+      }
+    ]
+  },
+  {
+    "source_file": "cafe_man_previz.mp4",
+    "sha256": "855a06c6db5511bad1d6bf40b95b5e81a9314a0b98efd98b70f0ba3415a22941",
+    "kind": "video",
+    "width": 1920,
+    "height": 1080,
+    "frames": 81,
+    "fps": "30/1",
+    "duration_seconds": 2.7,
+    "audio_stream": true
+  },
+  {
+    "source_file": "cafe_previz_85mm_121f_nopole.mp4",
+    "sha256": "b8c297130a478b90490760817d81e1c2c1d90ca37f4478a214221170a93c5497",
+    "kind": "video",
+    "width": 960,
+    "height": 544,
+    "frames": 121,
+    "fps": "24/1",
+    "duration_seconds": 5.041667,
+    "audio_stream": false
+  },
+  {
+    "source_file": "extras__lion_depth_compare.mp4",
+    "sha256": "9335d91d9815691e18cc9465f1b38715e48c0663b0fc098ca8eec7c1a542415c",
+    "kind": "video",
+    "width": 1920,
+    "height": 540,
+    "frames": 81,
+    "fps": "24/1",
+    "duration_seconds": 3.375,
+    "audio_stream": false
+  },
+  {
+    "source_file": "extras__man1hc_dwpose_00001_.mp4",
+    "sha256": "00e62c0c0611978731c8b4852c2413e1f5f9b71ece60836df3b5adf4adcf548d",
+    "kind": "video",
+    "width": 1820,
+    "height": 1024,
+    "frames": 81,
+    "fps": "24/1",
+    "duration_seconds": 3.375,
+    "audio_stream": false,
+    "original_graph_sha256_canonical": "30f2beb5e6006635b023055cb8babe7173beb9e0eb2e0a104a80ab517a874f6c",
+    "workflow": "workflows/api/extras__man1hc_dwpose_00001_.api.json",
+    "exported_graph_sha256_canonical": "30f2beb5e6006635b023055cb8babe7173beb9e0eb2e0a104a80ab517a874f6c",
+    "export_changes": [],
+    "node_count": 6,
+    "model_filenames": [
+      "dw-ll_ucoco_384_bs5.torchscript.pt",
+      "yolox_l.onnx"
+    ],
+    "media_inputs": [
+      {
+        "node": "vid",
+        "class_type": "LoadVideo",
+        "inputs": {
+          "file": "Car_Man_shot1_hc.mp4"
+        }
+      }
+    ],
+    "preprocessing_nodes_present": [
+      "DWPreprocessor"
+    ],
+    "samplers": []
+  },
+  {
+    "source_file": "flux2__cafeman_sf_00001_.png",
+    "sha256": "111ce9e47f59da5a23f41572a4809cbf49a85119c3ba25a22e7e5dc0a02b69d1",
+    "kind": "image",
+    "width": 1344,
+    "height": 768,
+    "original_graph_sha256_canonical": "7f0f540e7599afae7cebb20372f79728e1bd56cd78c576cbd6e9d6baf055f99e",
+    "workflow": "workflows/api/flux2__cafeman_sf_00001_.api.json",
+    "exported_graph_sha256_canonical": "9001b0d601b9dfa844ccc8449e1c1ce0a7a24ce8ade0f6f37b775e548784ac87",
+    "export_changes": [
+      {
+        "node": "idimg",
+        "field": "image",
+        "reason": "personal reference filename replaced"
+      }
+    ],
+    "node_count": 24,
+    "model_filenames": [
+      "Flux2TurboComfyv2.safetensors",
+      "flux2-dev-nvfp4.safetensors",
+      "flux2-vae.safetensors",
+      "mistral_3_small_flux2_fp4_mixed.safetensors"
+    ],
+    "media_inputs": [
+      {
+        "node": "vid",
+        "class_type": "LoadVideo",
+        "inputs": {
+          "file": "cafe_man_previz.mp4"
+        }
+      },
+      {
+        "node": "idimg",
+        "class_type": "LoadImage",
+        "inputs": {
+          "image": "identity_reference.png"
+        }
+      }
+    ],
+    "preprocessing_nodes_present": [],
+    "samplers": [
+      {
+        "node": "noise",
+        "class_type": "RandomNoise",
+        "inputs": {
+          "noise_seed": 7
+        }
+      },
+      {
+        "node": "samp",
+        "class_type": "KSamplerSelect",
+        "inputs": {
+          "sampler_name": "euler"
+        }
+      }
+    ]
+  },
+  {
+    "source_file": "flux2__hahman_sf_00001_.png",
+    "sha256": "553867821f39bf22543b1f8fe49dc20afde201c93b0e9ef74ab547926a9ad224",
+    "kind": "image",
+    "width": 1344,
+    "height": 768,
+    "original_graph_sha256_canonical": "a5177fa7470881f7165963627ef79fb482bf0e380b90ecd56a1a208afce2e639",
+    "workflow": "workflows/api/flux2__hahman_sf_00001_.api.json",
+    "exported_graph_sha256_canonical": "a5177fa7470881f7165963627ef79fb482bf0e380b90ecd56a1a208afce2e639",
+    "export_changes": [],
+    "node_count": 20,
+    "model_filenames": [
+      "Flux2TurboComfyv2.safetensors",
+      "flux2-dev-nvfp4.safetensors",
+      "flux2-vae.safetensors",
+      "mistral_3_small_flux2_fp4_mixed.safetensors"
+    ],
+    "media_inputs": [
+      {
+        "node": "vid",
+        "class_type": "LoadVideo",
+        "inputs": {
+          "file": "hah_man_previz.mp4"
+        }
+      }
+    ],
+    "preprocessing_nodes_present": [],
+    "samplers": [
+      {
+        "node": "noise",
+        "class_type": "RandomNoise",
+        "inputs": {
+          "noise_seed": 7
+        }
+      },
+      {
+        "node": "samp",
+        "class_type": "KSamplerSelect",
+        "inputs": {
+          "sampler_name": "euler"
+        }
+      }
+    ]
+  },
+  {
+    "source_file": "flux2__lion_sf_00001_.png",
+    "sha256": "a8c934dc3df003ba21a57aec6cbcd3a5398e189eedeb71d39ab342a8a24a7bcd",
+    "kind": "image",
+    "width": 1344,
+    "height": 768,
+    "original_graph_sha256_canonical": "d7a6894b124d8a545edd1026579f0de0786d9091061a71bf7ca06fb3942879cc",
+    "workflow": "workflows/api/flux2__lion_sf_00001_.api.json",
+    "exported_graph_sha256_canonical": "d7a6894b124d8a545edd1026579f0de0786d9091061a71bf7ca06fb3942879cc",
+    "export_changes": [],
+    "node_count": 19,
+    "model_filenames": [
+      "flux2-dev-nvfp4.safetensors",
+      "flux2-vae.safetensors",
+      "mistral_3_small_flux2_fp4_mixed.safetensors"
+    ],
+    "media_inputs": [
+      {
+        "node": "vid",
+        "class_type": "LoadVideo",
+        "inputs": {
+          "file": "Lion_Grey_wb_169.mp4"
+        }
+      }
+    ],
+    "preprocessing_nodes_present": [],
+    "samplers": [
+      {
+        "node": "noise",
+        "class_type": "RandomNoise",
+        "inputs": {
+          "noise_seed": 7
+        }
+      },
+      {
+        "node": "samp",
+        "class_type": "KSamplerSelect",
+        "inputs": {
+          "sampler_name": "euler"
+        }
+      }
+    ]
+  },
+  {
+    "source_file": "flux2__porsche_sf_00001_.png",
+    "sha256": "cb2693a8bf6c817916f2c9e2dc7b033996629eafe2faa4af27833eac81a8b93c",
+    "kind": "image",
+    "width": 1344,
+    "height": 768,
+    "original_graph_sha256_canonical": "da89b1eaad14e6a14418e3c658ead737838b74727ecfadd1202bbe5d5cc7c7b4",
+    "workflow": "workflows/api/flux2__porsche_sf_00001_.api.json",
+    "exported_graph_sha256_canonical": "da89b1eaad14e6a14418e3c658ead737838b74727ecfadd1202bbe5d5cc7c7b4",
+    "export_changes": [],
+    "node_count": 19,
+    "model_filenames": [
+      "flux2-dev-nvfp4.safetensors",
+      "flux2-vae.safetensors",
+      "mistral_3_small_flux2_fp4_mixed.safetensors"
+    ],
+    "media_inputs": [
+      {
+        "node": "vid",
+        "class_type": "LoadVideo",
+        "inputs": {
+          "file": "Car_Grey_wb_169.mp4"
+        }
+      }
+    ],
+    "preprocessing_nodes_present": [],
+    "samplers": [
+      {
+        "node": "noise",
+        "class_type": "RandomNoise",
+        "inputs": {
+          "noise_seed": 7
+        }
+      },
+      {
+        "node": "samp",
+        "class_type": "KSamplerSelect",
+        "inputs": {
+          "sampler_name": "euler"
+        }
+      }
+    ]
+  },
+  {
+    "source_file": "flux2__ue1_sf_00001_.png",
+    "sha256": "de1b494972ff0a987aeb604378c80cb5e10ec13d6a2964914b9e17a26fa367f6",
+    "kind": "image",
+    "width": 1536,
+    "height": 640,
+    "original_graph_sha256_canonical": "f6d372c28c3ea0ac0101d4e223d45165c593065e21e9952d9b0e29587f92ffda",
+    "workflow": "workflows/api/flux2__ue1_sf_00001_.api.json",
+    "exported_graph_sha256_canonical": "f6d372c28c3ea0ac0101d4e223d45165c593065e21e9952d9b0e29587f92ffda",
+    "export_changes": [],
+    "node_count": 20,
+    "model_filenames": [
+      "Flux2TurboComfyv2.safetensors",
+      "flux2-dev-nvfp4.safetensors",
+      "flux2-vae.safetensors",
+      "mistral_3_small_flux2_fp4_mixed.safetensors"
+    ],
+    "media_inputs": [
+      {
+        "node": "vid",
+        "class_type": "LoadVideo",
+        "inputs": {
+          "file": "ue_fight_s1_41.mp4"
+        }
+      }
+    ],
+    "preprocessing_nodes_present": [],
+    "samplers": [
+      {
+        "node": "noise",
+        "class_type": "RandomNoise",
+        "inputs": {
+          "noise_seed": 7
+        }
+      },
+      {
+        "node": "samp",
+        "class_type": "KSamplerSelect",
+        "inputs": {
+          "sampler_name": "euler"
+        }
+      }
+    ]
+  },
+  {
+    "source_file": "flux2__ue3_sf_00001_.png",
+    "sha256": "69c0c5ea5337c6a878144673ff878fbcf45964b1deff706143d97ab45f0cb151",
+    "kind": "image",
+    "width": 1536,
+    "height": 640,
+    "original_graph_sha256_canonical": "b5282d1c193797288056c9cbebe1659bb9bf3ee0110166b547a5b4b8f17191c9",
+    "workflow": "workflows/api/flux2__ue3_sf_00001_.api.json",
+    "exported_graph_sha256_canonical": "b5282d1c193797288056c9cbebe1659bb9bf3ee0110166b547a5b4b8f17191c9",
+    "export_changes": [],
+    "node_count": 20,
+    "model_filenames": [
+      "Flux2TurboComfyv2.safetensors",
+      "flux2-dev-nvfp4.safetensors",
+      "flux2-vae.safetensors",
+      "mistral_3_small_flux2_fp4_mixed.safetensors"
+    ],
+    "media_inputs": [
+      {
+        "node": "vid",
+        "class_type": "LoadVideo",
+        "inputs": {
+          "file": "ue_fight_s3_41.mp4"
+        }
+      }
+    ],
+    "preprocessing_nodes_present": [],
+    "samplers": [
+      {
+        "node": "noise",
+        "class_type": "RandomNoise",
+        "inputs": {
+          "noise_seed": 7
+        }
+      },
+      {
+        "node": "samp",
+        "class_type": "KSamplerSelect",
+        "inputs": {
+          "sampler_name": "euler"
+        }
+      }
+    ]
+  },
+  {
+    "source_file": "hah_man_previz.mp4",
+    "sha256": "a40fa5117f7bcf9ab9f77f32555204085279d8c093722065c5e08378ae120ec7",
+    "kind": "video",
+    "width": 1920,
+    "height": 1080,
+    "frames": 81,
+    "fps": "30/1",
+    "duration_seconds": 2.7,
+    "audio_stream": true
+  },
+  {
+    "source_file": "ltx25_cafe__cafe_ing25_seed7_00001_.mp4",
+    "sha256": "8b72b5fa6c10f21f8d8c1f58b2845487cd121facc778fecbc0c44d75353eeaaa",
+    "kind": "video",
+    "width": 1792,
+    "height": 1024,
+    "frames": 121,
+    "fps": "24/1",
+    "duration_seconds": 5.041667,
+    "audio_stream": true,
+    "original_graph_sha256_canonical": "837d29f1dcb2a2b7e78404fa7bc3c52725c9304bb177508531bad0fe40ba0754",
+    "workflow": "workflows/api/ltx25_cafe__cafe_ing25_seed7_00001_.api.json",
+    "exported_graph_sha256_canonical": "8563694c6bf73d802c8a16dcfb2f581c56a72e0d02670744875cdcf61e49a3ea",
+    "export_changes": [
+      {
+        "node": "ing_img",
+        "field": "image",
+        "reason": "personal reference filename replaced"
+      }
+    ],
+    "node_count": 68,
+    "model_filenames": [
+      "gemma4-12b-with-proj-ltx-2.5-nvfp4.safetensors",
+      "gemma4_e2b_it_int8_convrot.safetensors",
+      "ltx-2.3-22b-ic-lora-union-control-ref0.5.safetensors",
+      "ltx-2.5-22b-distilled-transformer-nvfp4.safetensors",
+      "ltx-2.5-22b-ic-lora-ingredients-0.9.safetensors",
+      "ltx-2.5-audio-vae-bf16.safetensors",
+      "ltx-2.5-latent-spatial-upscaler-x2-bf16-1.0.safetensors",
+      "ltx-2.5-video-vae-conv-bf16.safetensors",
+      "video_depth_anything_vits.pth"
+    ],
+    "media_inputs": [
+      {
+        "node": "2004",
+        "class_type": "LoadImage",
+        "inputs": {
+          "image": "example.png"
+        }
+      },
+      {
+        "node": "5001",
+        "class_type": "LoadVideo",
+        "inputs": {
+          "file": "cafe_previz_85mm_121f_nopole.mp4"
+        }
+      },
+      {
+        "node": "ing_img",
+        "class_type": "LoadImage",
+        "inputs": {
+          "image": "identity_sheet.png"
+        }
+      }
+    ],
+    "preprocessing_nodes_present": [
+      "VideoDepthAnythingProcess"
+    ],
+    "samplers": [
+      {
+        "node": "5517.4967",
+        "class_type": "RandomNoise",
+        "inputs": {
+          "noise_seed": 7
+        }
+      },
+      {
+        "node": "5516.4832",
+        "class_type": "RandomNoise",
+        "inputs": {
+          "noise_seed": 7
+        }
+      },
+      {
+        "node": "5516.4831",
+        "class_type": "KSamplerSelect",
+        "inputs": {
+          "sampler_name": "euler_ancestral"
+        }
+      },
+      {
+        "node": "5516.4984",
+        "class_type": "ManualSigmas",
+        "inputs": {
+          "sigmas": "1.0, 0.99375, 0.9875, 0.98125, 0.975, 0.909375, 0.725, 0.421875, 0.0"
+        }
+      },
+      {
+        "node": "5517.4976",
+        "class_type": "KSamplerSelect",
+        "inputs": {
+          "sampler_name": "euler"
+        }
+      },
+      {
+        "node": "5517.4985",
+        "class_type": "ManualSigmas",
+        "inputs": {
+          "sigmas": "0.85, 0.7250, 0.4219, 0.0"
+        }
+      }
+    ]
+  },
+  {
+    "source_file": "ue_fight_s3_41.mp4",
+    "sha256": "611fb0acbb7a115e3565cde46a263f3b72ca714c65d1cea446e6a0d73a053187",
+    "kind": "video",
+    "width": 1920,
+    "height": 804,
+    "frames": 41,
+    "fps": "24/1",
+    "duration_seconds": 1.708333,
+    "audio_stream": true
+  },
+  {
+    "source_file": "wan_animate__cafeman_00001_.mp4",
+    "sha256": "3c22b739201b437bf14219553877d57c7f33eaa86a4b7caab094376566aa4e67",
+    "kind": "video",
+    "width": 832,
+    "height": 480,
+    "frames": 49,
+    "fps": "16/1",
+    "duration_seconds": 3.0625,
+    "audio_stream": false,
+    "original_graph_sha256_canonical": "f7cf8aa7d9df3d6094112851d64ca40c42a4059a7dec50d1d9422dd0a8e8cc4f",
+    "workflow": "workflows/api/wan_animate__cafeman_00001_.api.json",
+    "exported_graph_sha256_canonical": "f7cf8aa7d9df3d6094112851d64ca40c42a4059a7dec50d1d9422dd0a8e8cc4f",
+    "export_changes": [],
+    "node_count": 21,
+    "model_filenames": [
+      "Wan2.2-Animate-14B-Q4_K_M.gguf",
+      "clip_vision_h.safetensors",
+      "dw-ll_ucoco_384_bs5.torchscript.pt",
+      "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+      "wan_2.1_vae.safetensors",
+      "yolox_l.onnx"
+    ],
+    "media_inputs": [
+      {
+        "node": "ref",
+        "class_type": "LoadImage",
+        "inputs": {
+          "image": "FLUX_SF_cafeman.png"
+        }
+      },
+      {
+        "node": "vid",
+        "class_type": "LoadVideo",
+        "inputs": {
+          "file": "cafe_man_previz.mp4"
+        }
+      }
+    ],
+    "preprocessing_nodes_present": [
+      "DWPreprocessor"
+    ],
+    "samplers": [
+      {
+        "node": "ks",
+        "class_type": "KSampler",
+        "inputs": {
+          "model": [
+            "ms",
+            0
+          ],
+          "seed": 7,
+          "steps": 20,
+          "cfg": 3.5,
+          "sampler_name": "euler",
+          "scheduler": "simple",
+          "positive": [
+            "anim",
+            0
+          ],
+          "negative": [
+            "anim",
+            1
+          ],
+          "latent_image": [
+            "anim",
+            2
+          ],
+          "denoise": 1.0
+        }
+      }
+    ]
+  },
+  {
+    "source_file": "wan_animate__ue3_00001_.mp4",
+    "sha256": "20f0bc65ee24e9cbfceb45532a1bede4e4c02c71cec8e9ea06a03bf61f0f5571",
+    "kind": "video",
+    "width": 832,
+    "height": 352,
+    "frames": 41,
+    "fps": "16/1",
+    "duration_seconds": 2.5625,
+    "audio_stream": false,
+    "original_graph_sha256_canonical": "5f55879e60f0790ec7818cdad367f716112e35cfc445ac221f99b481f795c7d4",
+    "workflow": "workflows/api/wan_animate__ue3_00001_.api.json",
+    "exported_graph_sha256_canonical": "5f55879e60f0790ec7818cdad367f716112e35cfc445ac221f99b481f795c7d4",
+    "export_changes": [],
+    "node_count": 21,
+    "model_filenames": [
+      "Wan2.2-Animate-14B-Q4_K_M.gguf",
+      "clip_vision_h.safetensors",
+      "dw-ll_ucoco_384_bs5.torchscript.pt",
+      "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+      "wan_2.1_vae.safetensors",
+      "yolox_l.onnx"
+    ],
+    "media_inputs": [
+      {
+        "node": "ref",
+        "class_type": "LoadImage",
+        "inputs": {
+          "image": "FLUX_SF_ue3.png"
+        }
+      },
+      {
+        "node": "vid",
+        "class_type": "LoadVideo",
+        "inputs": {
+          "file": "ue_fight_s3_41_hc.mp4"
+        }
+      }
+    ],
+    "preprocessing_nodes_present": [
+      "DWPreprocessor"
+    ],
+    "samplers": [
+      {
+        "node": "ks",
+        "class_type": "KSampler",
+        "inputs": {
+          "model": [
+            "ms",
+            0
+          ],
+          "seed": 7,
+          "steps": 20,
+          "cfg": 3.5,
+          "sampler_name": "euler",
+          "scheduler": "simple",
+          "positive": [
+            "anim",
+            0
+          ],
+          "negative": [
+            "anim",
+            1
+          ],
+          "latent_image": [
+            "anim",
+            2
+          ],
+          "denoise": 1.0
+        }
+      }
+    ]
+  },
+  {
+    "source_file": "wan_vace__car3d_00001_.mp4",
+    "sha256": "5297813601e490497c87cb1680428e4d45a6db5cd316fdf2c9eecbf448b07f90",
+    "kind": "video",
+    "width": 832,
+    "height": 480,
+    "frames": 81,
+    "fps": "24/1",
+    "duration_seconds": 3.375,
+    "audio_stream": false,
+    "original_graph_sha256_canonical": "92c69c4db1da4690ddce512ff3804d4cea7f5baf01f0b1ce5955e2d8dd8b5264",
+    "workflow": "workflows/api/wan_vace__car3d_00001_.api.json",
+    "exported_graph_sha256_canonical": "92c69c4db1da4690ddce512ff3804d4cea7f5baf01f0b1ce5955e2d8dd8b5264",
+    "export_changes": [],
+    "node_count": 24,
+    "model_filenames": [
+      "Wan2.2-VACE-Fun-A14B-high-noise-Q4_K_M.gguf",
+      "Wan2.2-VACE-Fun-A14B-low-noise-Q4_K_M.gguf",
+      "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+      "video_depth_anything_vits.pth",
+      "wan_2.1_vae.safetensors"
+    ],
+    "media_inputs": [
+      {
+        "node": "vid",
+        "class_type": "LoadVideo",
+        "inputs": {
+          "file": "TT_trellis2_car.mp4"
+        }
+      },
+      {
+        "node": "ref",
+        "class_type": "LoadImage",
+        "inputs": {
+          "image": "FLUX_SF_car3d.png"
+        }
+      }
+    ],
+    "preprocessing_nodes_present": [
+      "VideoDepthAnythingProcess"
+    ],
+    "samplers": [
+      {
+        "node": "ks_hi",
+        "class_type": "KSamplerAdvanced",
+        "inputs": {
+          "model": [
+            "ms_hi",
+            0
+          ],
+          "add_noise": "enable",
+          "noise_seed": 7,
+          "steps": 20,
+          "cfg": 3.5,
+          "sampler_name": "euler",
+          "scheduler": "simple",
+          "positive": [
+            "vace",
+            0
+          ],
+          "negative": [
+            "vace",
+            1
+          ],
+          "latent_image": [
+            "vace",
+            2
+          ],
+          "start_at_step": 0,
+          "end_at_step": 10,
+          "return_with_leftover_noise": "enable"
+        }
+      },
+      {
+        "node": "ks_lo",
+        "class_type": "KSamplerAdvanced",
+        "inputs": {
+          "model": [
+            "ms_lo",
+            0
+          ],
+          "add_noise": "disable",
+          "noise_seed": 0,
+          "steps": 20,
+          "cfg": 3.5,
+          "sampler_name": "euler",
+          "scheduler": "simple",
+          "positive": [
+            "vace",
+            0
+          ],
+          "negative": [
+            "vace",
+            1
+          ],
+          "latent_image": [
+            "ks_hi",
+            0
+          ],
+          "start_at_step": 10,
+          "end_at_step": 10000,
+          "return_with_leftover_noise": "disable"
+        }
+      }
+    ]
+  },
+  {
+    "source_file": "wan_vace__dragon_00001_.mp4",
+    "sha256": "c511fea6baafdf98ae3cc726e437b34953f733dbf3f748b392bdf9d3f3ab5ee3",
+    "kind": "video",
+    "width": 832,
+    "height": 480,
+    "frames": 81,
+    "fps": "24/1",
+    "duration_seconds": 3.375,
+    "audio_stream": false,
+    "original_graph_sha256_canonical": "4e97b69b62d5061551eec683f1c154372e371f01177d7fd91043d51d38fa884f",
+    "workflow": "workflows/api/wan_vace__dragon_00001_.api.json",
+    "exported_graph_sha256_canonical": "4e97b69b62d5061551eec683f1c154372e371f01177d7fd91043d51d38fa884f",
+    "export_changes": [],
+    "node_count": 24,
+    "model_filenames": [
+      "Wan2.2-VACE-Fun-A14B-high-noise-Q4_K_M.gguf",
+      "Wan2.2-VACE-Fun-A14B-low-noise-Q4_K_M.gguf",
+      "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+      "video_depth_anything_vits.pth",
+      "wan_2.1_vae.safetensors"
+    ],
+    "media_inputs": [
+      {
+        "node": "vid",
+        "class_type": "LoadVideo",
+        "inputs": {
+          "file": "TT_hy20mv_dragon.mp4"
+        }
+      },
+      {
+        "node": "ref",
+        "class_type": "LoadImage",
+        "inputs": {
+          "image": "FLUX_SF_dragon.png"
+        }
+      }
+    ],
+    "preprocessing_nodes_present": [
+      "VideoDepthAnythingProcess"
+    ],
+    "samplers": [
+      {
+        "node": "ks_hi",
+        "class_type": "KSamplerAdvanced",
+        "inputs": {
+          "model": [
+            "ms_hi",
+            0
+          ],
+          "add_noise": "enable",
+          "noise_seed": 7,
+          "steps": 20,
+          "cfg": 3.5,
+          "sampler_name": "euler",
+          "scheduler": "simple",
+          "positive": [
+            "vace",
+            0
+          ],
+          "negative": [
+            "vace",
+            1
+          ],
+          "latent_image": [
+            "vace",
+            2
+          ],
+          "start_at_step": 0,
+          "end_at_step": 10,
+          "return_with_leftover_noise": "enable"
+        }
+      },
+      {
+        "node": "ks_lo",
+        "class_type": "KSamplerAdvanced",
+        "inputs": {
+          "model": [
+            "ms_lo",
+            0
+          ],
+          "add_noise": "disable",
+          "noise_seed": 0,
+          "steps": 20,
+          "cfg": 3.5,
+          "sampler_name": "euler",
+          "scheduler": "simple",
+          "positive": [
+            "vace",
+            0
+          ],
+          "negative": [
+            "vace",
+            1
+          ],
+          "latent_image": [
+            "ks_hi",
+            0
+          ],
+          "start_at_step": 10,
+          "end_at_step": 10000,
+          "return_with_leftover_noise": "disable"
+        }
+      }
+    ]
+  },
+  {
+    "source_file": "wan_vace__lion_00001_.mp4",
+    "sha256": "ca5cec6c204da2e84ddcd899fda462116de3c7b57c103e3fe6af34a6584783d3",
+    "kind": "video",
+    "width": 832,
+    "height": 480,
+    "frames": 81,
+    "fps": "24/1",
+    "duration_seconds": 3.375,
+    "audio_stream": false,
+    "original_graph_sha256_canonical": "55bb27fca1188fa28c998124f4643412cbc614fa9d28c862463ba6b18ad05d6e",
+    "workflow": "workflows/api/wan_vace__lion_00001_.api.json",
+    "exported_graph_sha256_canonical": "55bb27fca1188fa28c998124f4643412cbc614fa9d28c862463ba6b18ad05d6e",
+    "export_changes": [],
+    "node_count": 24,
+    "model_filenames": [
+      "Wan2.2-VACE-Fun-A14B-high-noise-Q4_K_M.gguf",
+      "Wan2.2-VACE-Fun-A14B-low-noise-Q4_K_M.gguf",
+      "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+      "video_depth_anything_vits.pth",
+      "wan_2.1_vae.safetensors"
+    ],
+    "media_inputs": [
+      {
+        "node": "vid",
+        "class_type": "LoadVideo",
+        "inputs": {
+          "file": "Lion_Grey_wb_169.mp4"
+        }
+      },
+      {
+        "node": "ref",
+        "class_type": "LoadImage",
+        "inputs": {
+          "image": "FLUX_SF_lion.png"
+        }
+      }
+    ],
+    "preprocessing_nodes_present": [
+      "VideoDepthAnythingProcess"
+    ],
+    "samplers": [
+      {
+        "node": "ks_hi",
+        "class_type": "KSamplerAdvanced",
+        "inputs": {
+          "model": [
+            "ms_hi",
+            0
+          ],
+          "add_noise": "enable",
+          "noise_seed": 7,
+          "steps": 20,
+          "cfg": 3.5,
+          "sampler_name": "euler",
+          "scheduler": "simple",
+          "positive": [
+            "vace",
+            0
+          ],
+          "negative": [
+            "vace",
+            1
+          ],
+          "latent_image": [
+            "vace",
+            2
+          ],
+          "start_at_step": 0,
+          "end_at_step": 10,
+          "return_with_leftover_noise": "enable"
+        }
+      },
+      {
+        "node": "ks_lo",
+        "class_type": "KSamplerAdvanced",
+        "inputs": {
+          "model": [
+            "ms_lo",
+            0
+          ],
+          "add_noise": "disable",
+          "noise_seed": 0,
+          "steps": 20,
+          "cfg": 3.5,
+          "sampler_name": "euler",
+          "scheduler": "simple",
+          "positive": [
+            "vace",
+            0
+          ],
+          "negative": [
+            "vace",
+            1
+          ],
+          "latent_image": [
+            "ks_hi",
+            0
+          ],
+          "start_at_step": 10,
+          "end_at_step": 10000,
+          "return_with_leftover_noise": "disable"
+        }
+      }
+    ]
+  },
+  {
+    "source_file": "wan_vace__porsche_00001_.mp4",
+    "sha256": "4f86b0a4461929be93cad54949b6da98e6e74aade7dc3a91c04b26eeba0b3ff1",
+    "kind": "video",
+    "width": 832,
+    "height": 480,
+    "frames": 81,
+    "fps": "24/1",
+    "duration_seconds": 3.375,
+    "audio_stream": false,
+    "original_graph_sha256_canonical": "21aa29ce6ea378dbebdbedf145e0651ebdd3bb0e630dabf728fa7c261ee22678",
+    "workflow": "workflows/api/wan_vace__porsche_00001_.api.json",
+    "exported_graph_sha256_canonical": "21aa29ce6ea378dbebdbedf145e0651ebdd3bb0e630dabf728fa7c261ee22678",
+    "export_changes": [],
+    "node_count": 24,
+    "model_filenames": [
+      "Wan2.2-VACE-Fun-A14B-high-noise-Q4_K_M.gguf",
+      "Wan2.2-VACE-Fun-A14B-low-noise-Q4_K_M.gguf",
+      "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+      "video_depth_anything_vits.pth",
+      "wan_2.1_vae.safetensors"
+    ],
+    "media_inputs": [
+      {
+        "node": "vid",
+        "class_type": "LoadVideo",
+        "inputs": {
+          "file": "Car_Grey_wb_169.mp4"
+        }
+      },
+      {
+        "node": "ref",
+        "class_type": "LoadImage",
+        "inputs": {
+          "image": "FLUX_SF_porsche.png"
+        }
+      }
+    ],
+    "preprocessing_nodes_present": [
+      "VideoDepthAnythingProcess"
+    ],
+    "samplers": [
+      {
+        "node": "ks_hi",
+        "class_type": "KSamplerAdvanced",
+        "inputs": {
+          "model": [
+            "ms_hi",
+            0
+          ],
+          "add_noise": "enable",
+          "noise_seed": 7,
+          "steps": 20,
+          "cfg": 3.5,
+          "sampler_name": "euler",
+          "scheduler": "simple",
+          "positive": [
+            "vace",
+            0
+          ],
+          "negative": [
+            "vace",
+            1
+          ],
+          "latent_image": [
+            "vace",
+            2
+          ],
+          "start_at_step": 0,
+          "end_at_step": 10,
+          "return_with_leftover_noise": "enable"
+        }
+      },
+      {
+        "node": "ks_lo",
+        "class_type": "KSamplerAdvanced",
+        "inputs": {
+          "model": [
+            "ms_lo",
+            0
+          ],
+          "add_noise": "disable",
+          "noise_seed": 0,
+          "steps": 20,
+          "cfg": 3.5,
+          "sampler_name": "euler",
+          "scheduler": "simple",
+          "positive": [
+            "vace",
+            0
+          ],
+          "negative": [
+            "vace",
+            1
+          ],
+          "latent_image": [
+            "ks_hi",
+            0
+          ],
+          "start_at_step": 10,
+          "end_at_step": 10000,
+          "return_with_leftover_noise": "disable"
+        }
+      }
+    ]
+  },
+  {
+    "source_file": "wan_vace_both__cafeman_00001_.mp4",
+    "sha256": "8b70beddeca0070bb6300e4239b3cf6b213c4035fe4f1ebdc39f94d189f4dc54",
+    "kind": "video",
+    "width": 832,
+    "height": 480,
+    "frames": 81,
+    "fps": "24/1",
+    "duration_seconds": 3.375,
+    "audio_stream": false,
+    "original_graph_sha256_canonical": "64ba2bbf62df73e0414146f3156b23932a665b43b325f42be5137f5946fdcbd8",
+    "workflow": "workflows/api/wan_vace_both__cafeman_00001_.api.json",
+    "exported_graph_sha256_canonical": "64ba2bbf62df73e0414146f3156b23932a665b43b325f42be5137f5946fdcbd8",
+    "export_changes": [],
+    "node_count": 31,
+    "model_filenames": [
+      "Wan2.2-VACE-Fun-A14B-high-noise-Q4_K_M.gguf",
+      "Wan2.2-VACE-Fun-A14B-low-noise-Q4_K_M.gguf",
+      "depth_anything_3_mono_large.safetensors",
+      "dw-ll_ucoco_384_bs5.torchscript.pt",
+      "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+      "wan_2.1_vae.safetensors",
+      "yolox_l.onnx"
+    ],
+    "media_inputs": [
+      {
+        "node": "vid",
+        "class_type": "LoadVideo",
+        "inputs": {
+          "file": "cafe_man_previz.mp4"
+        }
+      },
+      {
+        "node": "ref",
+        "class_type": "LoadImage",
+        "inputs": {
+          "image": "FLUX_SF_cafeman.png"
+        }
+      },
+      {
+        "node": "vid_hc",
+        "class_type": "LoadVideo",
+        "inputs": {
+          "file": "cafe_man_previz.mp4"
+        }
+      }
+    ],
+    "preprocessing_nodes_present": [
+      "DA3Inference",
+      "DWPreprocessor"
+    ],
+    "samplers": [
+      {
+        "node": "ks_hi",
+        "class_type": "KSamplerAdvanced",
+        "inputs": {
+          "model": [
+            "ms_hi",
+            0
+          ],
+          "add_noise": "enable",
+          "noise_seed": 7,
+          "steps": 20,
+          "cfg": 3.5,
+          "sampler_name": "euler",
+          "scheduler": "simple",
+          "positive": [
+            "vace",
+            0
+          ],
+          "negative": [
+            "vace",
+            1
+          ],
+          "latent_image": [
+            "vace",
+            2
+          ],
+          "start_at_step": 0,
+          "end_at_step": 10,
+          "return_with_leftover_noise": "enable"
+        }
+      },
+      {
+        "node": "ks_lo",
+        "class_type": "KSamplerAdvanced",
+        "inputs": {
+          "model": [
+            "ms_lo",
+            0
+          ],
+          "add_noise": "disable",
+          "noise_seed": 0,
+          "steps": 20,
+          "cfg": 3.5,
+          "sampler_name": "euler",
+          "scheduler": "simple",
+          "positive": [
+            "vace",
+            0
+          ],
+          "negative": [
+            "vace",
+            1
+          ],
+          "latent_image": [
+            "ks_hi",
+            0
+          ],
+          "start_at_step": 10,
+          "end_at_step": 10000,
+          "return_with_leftover_noise": "disable"
+        }
+      }
+    ]
+  },
+  {
+    "source_file": "wan_vace_both__ue3_00001_.mp4",
+    "sha256": "b8efcb5410bad903e958823431bfb7aece402ccb0a5cdd4aad1866f1a02a572a",
+    "kind": "video",
+    "width": 832,
+    "height": 352,
+    "frames": 41,
+    "fps": "24/1",
+    "duration_seconds": 1.708333,
+    "audio_stream": false,
+    "original_graph_sha256_canonical": "06f2134b0dcdae4a249bea43c51cbd71880b6c75270fa81334a68ede2c28bcb3",
+    "workflow": "workflows/api/wan_vace_both__ue3_00001_.api.json",
+    "exported_graph_sha256_canonical": "06f2134b0dcdae4a249bea43c51cbd71880b6c75270fa81334a68ede2c28bcb3",
+    "export_changes": [],
+    "node_count": 31,
+    "model_filenames": [
+      "Wan2.2-VACE-Fun-A14B-high-noise-Q4_K_M.gguf",
+      "Wan2.2-VACE-Fun-A14B-low-noise-Q4_K_M.gguf",
+      "depth_anything_3_mono_large.safetensors",
+      "dw-ll_ucoco_384_bs5.torchscript.pt",
+      "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+      "wan_2.1_vae.safetensors",
+      "yolox_l.onnx"
+    ],
+    "media_inputs": [
+      {
+        "node": "vid",
+        "class_type": "LoadVideo",
+        "inputs": {
+          "file": "ue_fight_s3_41.mp4"
+        }
+      },
+      {
+        "node": "ref",
+        "class_type": "LoadImage",
+        "inputs": {
+          "image": "FLUX_SF_ue3.png"
+        }
+      },
+      {
+        "node": "vid_hc",
+        "class_type": "LoadVideo",
+        "inputs": {
+          "file": "ue_fight_s3_41_hc.mp4"
+        }
+      }
+    ],
+    "preprocessing_nodes_present": [
+      "DA3Inference",
+      "DWPreprocessor"
+    ],
+    "samplers": [
+      {
+        "node": "ks_hi",
+        "class_type": "KSamplerAdvanced",
+        "inputs": {
+          "model": [
+            "ms_hi",
+            0
+          ],
+          "add_noise": "enable",
+          "noise_seed": 7,
+          "steps": 20,
+          "cfg": 3.5,
+          "sampler_name": "euler",
+          "scheduler": "simple",
+          "positive": [
+            "vace",
+            0
+          ],
+          "negative": [
+            "vace",
+            1
+          ],
+          "latent_image": [
+            "vace",
+            2
+          ],
+          "start_at_step": 0,
+          "end_at_step": 10,
+          "return_with_leftover_noise": "enable"
+        }
+      },
+      {
+        "node": "ks_lo",
+        "class_type": "KSamplerAdvanced",
+        "inputs": {
+          "model": [
+            "ms_lo",
+            0
+          ],
+          "add_noise": "disable",
+          "noise_seed": 0,
+          "steps": 20,
+          "cfg": 3.5,
+          "sampler_name": "euler",
+          "scheduler": "simple",
+          "positive": [
+            "vace",
+            0
+          ],
+          "negative": [
+            "vace",
+            1
+          ],
+          "latent_image": [
+            "ks_hi",
+            0
+          ],
+          "start_at_step": 10,
+          "end_at_step": 10000,
+          "return_with_leftover_noise": "disable"
+        }
+      }
+    ]
+  }
+]

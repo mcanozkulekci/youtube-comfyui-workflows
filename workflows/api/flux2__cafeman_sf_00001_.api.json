@@ -1,0 +1,258 @@
+{
+  "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "flux2-dev-nvfp4.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "mistral_3_small_flux2_fp4_mixed.safetensors",
+      "type": "flux2",
+      "device": "default"
+    }
+  },
+  "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "flux2-vae.safetensors"
+    }
+  },
+  "vid": {
+    "class_type": "LoadVideo",
+    "inputs": {
+      "file": "cafe_man_previz.mp4"
+    },
+    "is_changed": [
+      1789036988.8835316
+    ]
+  },
+  "comp": {
+    "class_type": "GetVideoComponents",
+    "inputs": {
+      "video": [
+        "vid",
+        0
+      ]
+    }
+  },
+  "f0": {
+    "class_type": "ImageFromBatch",
+    "inputs": {
+      "image": [
+        "comp",
+        0
+      ],
+      "batch_index": 0,
+      "length": 1
+    }
+  },
+  "f0s": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "f0",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "width": 1344,
+      "height": 768,
+      "crop": "center"
+    }
+  },
+  "enc0": {
+    "class_type": "VAEEncode",
+    "inputs": {
+      "pixels": [
+        "f0s",
+        0
+      ],
+      "vae": [
+        "vae",
+        0
+      ]
+    }
+  },
+  "txt": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "Photorealistic cinematic film still. The first image is a grey clay 3D render: keep its exact camera angle, framing, composition, object placement, scale and depth, and repaint it with real materials, real lighting and atmosphere. Cinematic live-action footage shot on a digital cinema camera with an 85mm prime lens, shallow depth of field, warm golden-hour color grade with rich contrast and deep clean shadows. One single man in his early 30s with short dark swept-back hair, stubble beard and freckles, wearing a plain olive green crew-neck t-shirt and blue jeans, sits in profile on a low bentwood cafe chair at a round oak table with a brass rim in a specialty coffee shop, seen from the side, medium shot, one continuous camera view. An open laptop, a small white ceramic espresso cup on a saucer and a small glass bud vase with a dried flower stand on the table. He is talking to someone off-screen across the table, gesturing naturally with his hands, nodding, then resting his hands on his lap. Behind him a large window wall with black steel frames, warm late-afternoon sunlight from behind, golden rim light on his hair and shoulder, blurred street and trees outside, worn wooden floor, warm tungsten pendants, a few empty tables and chairs in the background. Anatomically correct human body, natural proportions, natural hands. The camera drifts very slowly left and forward with gentle parallax and subtle handheld sway. Natural motion blur, slight film grain, photorealistic skin and cotton fabric, 24fps. The white mannequin figure in the render is one single real man, the man whose face is shown in the second image, same face, short dark swept-back hair, stubble, olive green t-shirt, blue jeans; nobody else is in the room, no second person, no reflection of a person.",
+      "clip": [
+        "clip",
+        0
+      ]
+    }
+  },
+  "fg": {
+    "class_type": "FluxGuidance",
+    "inputs": {
+      "conditioning": [
+        "txt",
+        0
+      ],
+      "guidance": 4.0
+    }
+  },
+  "ref0": {
+    "class_type": "ReferenceLatent",
+    "inputs": {
+      "conditioning": [
+        "fg",
+        0
+      ],
+      "latent": [
+        "enc0",
+        0
+      ]
+    }
+  },
+  "noise": {
+    "class_type": "RandomNoise",
+    "inputs": {
+      "noise_seed": 7
+    }
+  },
+  "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+      "sampler_name": "euler"
+    }
+  },
+  "sig": {
+    "class_type": "Flux2Scheduler",
+    "inputs": {
+      "steps": 8,
+      "width": 1344,
+      "height": 768
+    }
+  },
+  "lat": {
+    "class_type": "EmptyFlux2LatentImage",
+    "inputs": {
+      "width": 1344,
+      "height": 768,
+      "batch_size": 1
+    }
+  },
+  "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "sca",
+        0
+      ],
+      "vae": [
+        "vae",
+        0
+      ]
+    }
+  },
+  "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "dec",
+        0
+      ],
+      "filename_prefix": "flux2/cafeman_sf"
+    }
+  },
+  "idimg": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "identity_reference.png"
+    },
+    "is_changed": [
+      "562130185c780d8f7591b5350b3089bef80a066833681b626ff489a0c2092ac1"
+    ]
+  },
+  "ids": {
+    "class_type": "ImageScaleToTotalPixels",
+    "inputs": {
+      "image": [
+        "idimg",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "megapixels": 1.0,
+      "resolution_steps": 16
+    }
+  },
+  "enc1": {
+    "class_type": "VAEEncode",
+    "inputs": {
+      "pixels": [
+        "ids",
+        0
+      ],
+      "vae": [
+        "vae",
+        0
+      ]
+    }
+  },
+  "ref1": {
+    "class_type": "ReferenceLatent",
+    "inputs": {
+      "conditioning": [
+        "ref0",
+        0
+      ],
+      "latent": [
+        "enc1",
+        0
+      ]
+    }
+  },
+  "lora": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "model": [
+        "unet",
+        0
+      ],
+      "lora_name": "Flux2TurboComfyv2.safetensors",
+      "strength_model": 1.0
+    }
+  },
+  "guider": {
+    "class_type": "BasicGuider",
+    "inputs": {
+      "model": [
+        "lora",
+        0
+      ],
+      "conditioning": [
+        "ref1",
+        0
+      ]
+    }
+  },
+  "sca": {
+    "class_type": "SamplerCustomAdvanced",
+    "inputs": {
+      "noise": [
+        "noise",
+        0
+      ],
+      "guider": [
+        "guider",
+        0
+      ],
+      "sampler": [
+        "samp",
+        0
+      ],
+      "sigmas": [
+        "sig",
+        0
+      ],
+      "latent_image": [
+        "lat",
+        0
+      ]
+    }
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "frames": 216,
+  "fps": 24.0,
+  "duration": 9.0,
+  "decode": "passed",
+  "transitions": [
+    {
+      "timelineFrame": 24,
+      "sourceFrame": 24,
+      "targetFrame": 24,
+      "resumeFrame": 24,
+      "frozenFrames": 24,
+      "sourcePixelHash": "15011cb04750550e81b72e3794d28c571cb6ba95ef247f8152f575b2a9d44716",
+      "targetPixelHash": "d892c31697e29bc888fbecf9ae51fa284ca01edf295a13ed7e3cba6f44750c8f"
+    },
+    {
+      "timelineFrame": 72,
+      "sourceFrame": 48,
+      "targetFrame": 48,
+      "resumeFrame": 48,
+      "frozenFrames": 24,
+      "sourcePixelHash": "afd2278aa2602f401f152475d9cc2a6535d228adf14866e259e7226b906c23e9",
+      "targetPixelHash": "a8f18f81918287a5429d216eecb47502133fc57febb26c1512b3711a76f8bad7"
+    },
+    {
+      "timelineFrame": 120,
+      "sourceFrame": 72,
+      "targetFrame": 72,
+      "resumeFrame": 72,
+      "frozenFrames": 24,
+      "sourcePixelHash": "bca49be753995cf6ffadeebfed1a3291a9a8a4b7addabaf4f5e442219ca205f8",
+      "targetPixelHash": "14728cffa2dcb7157052851f35fa6cd74a2ca9ca5874e548e1e8177df38e0e62"
+    },
+    {
+      "timelineFrame": 168,
+      "sourceFrame": 96,
+      "targetFrame": 96,
+      "resumeFrame": 96,
+      "frozenFrames": 24,
+      "sourcePixelHash": "fc7516b31577fe50ea6de0e38fc45b6e90ebb39719d92a11b4e11ab6e588a9f0",
+      "targetPixelHash": "dd3e54627d87c69015c1a12e96175445ef33db5b06c719f3e0a298cbb36d08aa"
+    }
+  ],
+  "timeline": [
+    {
+      "stage": "BLENDER",
+      "input": "concrete_wall_5s.mp4",
+      "startFrame": 0,
+      "endFrameExclusive": 24,
+      "outputStartFrame": 0
+    },
+    {
+      "stage": "WAN VACE",
+      "input": "wan_vace_wall_v1.mp4",
+      "startFrame": 24,
+      "endFrameExclusive": 48,
+      "outputStartFrame": 48
+    },
+    {
+      "stage": "H3",
+      "input": "h3_depth.mp4",
+      "startFrame": 48,
+      "endFrameExclusive": 72,
+      "outputStartFrame": 96
+    },
+    {
+      "stage": "LTX 2.3",
+      "input": "ltx23_depth.mp4",
+      "startFrame": 72,
+      "endFrameExclusive": 96,
+      "outputStartFrame": 144
+    },
+    {
+      "stage": "LTX / DLSS 4K",
+      "input": "ltx23_depth_dlss4k.mp4",
+      "startFrame": 96,
+      "endFrameExclusive": 120,
+      "outputStartFrame": 192
+    }
+  ],
+  "layout": "Full frame, freeze-wipe-resume; no split-screen comparison",
+  "sound": "Original synthesized transition swells; no model audio",
+  "sourceTimelineMonotonic": true
+}

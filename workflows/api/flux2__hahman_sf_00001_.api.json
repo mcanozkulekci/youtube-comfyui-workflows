@@ -1,0 +1,211 @@
+{
+  "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "flux2-dev-nvfp4.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "mistral_3_small_flux2_fp4_mixed.safetensors",
+      "type": "flux2",
+      "device": "default"
+    }
+  },
+  "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "flux2-vae.safetensors"
+    }
+  },
+  "vid": {
+    "class_type": "LoadVideo",
+    "inputs": {
+      "file": "hah_man_previz.mp4"
+    },
+    "is_changed": [
+      1789045320.5515282
+    ]
+  },
+  "comp": {
+    "class_type": "GetVideoComponents",
+    "inputs": {
+      "video": [
+        "vid",
+        0
+      ]
+    }
+  },
+  "f0": {
+    "class_type": "ImageFromBatch",
+    "inputs": {
+      "image": [
+        "comp",
+        0
+      ],
+      "batch_index": 0,
+      "length": 1
+    }
+  },
+  "f0s": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "f0",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "width": 1344,
+      "height": 768,
+      "crop": "center"
+    }
+  },
+  "enc0": {
+    "class_type": "VAEEncode",
+    "inputs": {
+      "pixels": [
+        "f0s",
+        0
+      ],
+      "vae": [
+        "vae",
+        0
+      ]
+    }
+  },
+  "txt": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "Photorealistic cinematic film still. The first image is a grey clay 3D render: keep its exact camera angle, framing, composition, object placement, scale and depth, and repaint it with real materials, real lighting and atmosphere. Cinematic live-action footage of real people in a real underground nightclub corridor, shot on a digital cinema camera with a 28mm lens, high ISO fine grain. Raw concrete walls and ceiling washed in deep red light, a low concrete beam overhead, thin white LED tube lights mounted on the ceiling at an angle, thick haze catching the light, wet floor reflecting red. On the far wall a large hand-painted white line-art mural: a single open human eye drawn inside a triangle, rays radiating from the triangle, and the word PANDEMONIUM painted in white capital letters below it. Every white mannequin figure in the guide video is a real standing person. On the left three friends stand close together facing each other: a young woman with long dark hair in a black slip dress, a man in a dark denim jacket, and a man in a black hoodie, all holding plastic drink cups, talking and laughing, faces lit red. On the right two more friends stand close together against the wall, a woman in a black leather jacket and a man in a dark t-shirt. A tall man in a black bomber jacket walks slowly from the back toward the camera on the right, looking straight into the lens with a calm expression. Natural human faces and bodies, natural proportions, the mural text stays exactly PANDEMONIUM. One continuous shot, the camera holds nearly still at eye height with a very subtle handheld drift. Very dark exposure, only the red light, skin, faces and the white mural read, deep blacks, red monochrome palette, natural motion blur, photorealistic skin and fabric, documentary nightclub feel, 24fps. Every white mannequin figure in the render is a real person with a natural face and clothes, six people in total, never a mannequin, statue or robot.",
+      "clip": [
+        "clip",
+        0
+      ]
+    }
+  },
+  "fg": {
+    "class_type": "FluxGuidance",
+    "inputs": {
+      "conditioning": [
+        "txt",
+        0
+      ],
+      "guidance": 4.0
+    }
+  },
+  "ref0": {
+    "class_type": "ReferenceLatent",
+    "inputs": {
+      "conditioning": [
+        "fg",
+        0
+      ],
+      "latent": [
+        "enc0",
+        0
+      ]
+    }
+  },
+  "noise": {
+    "class_type": "RandomNoise",
+    "inputs": {
+      "noise_seed": 7
+    }
+  },
+  "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+      "sampler_name": "euler"
+    }
+  },
+  "sig": {
+    "class_type": "Flux2Scheduler",
+    "inputs": {
+      "steps": 8,
+      "width": 1344,
+      "height": 768
+    }
+  },
+  "lat": {
+    "class_type": "EmptyFlux2LatentImage",
+    "inputs": {
+      "width": 1344,
+      "height": 768,
+      "batch_size": 1
+    }
+  },
+  "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "sca",
+        0
+      ],
+      "vae": [
+        "vae",
+        0
+      ]
+    }
+  },
+  "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "dec",
+        0
+      ],
+      "filename_prefix": "flux2/hahman_sf"
+    }
+  },
+  "lora": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "model": [
+        "unet",
+        0
+      ],
+      "lora_name": "Flux2TurboComfyv2.safetensors",
+      "strength_model": 1.0
+    }
+  },
+  "guider": {
+    "class_type": "BasicGuider",
+    "inputs": {
+      "model": [
+        "lora",
+        0
+      ],
+      "conditioning": [
+        "ref0",
+        0
+      ]
+    }
+  },
+  "sca": {
+    "class_type": "SamplerCustomAdvanced",
+    "inputs": {
+      "noise": [
+        "noise",
+        0
+      ],
+      "guider": [
+        "guider",
+        0
+      ],
+      "sampler": [
+        "samp",
+        0
+      ],
+      "sigmas": [
+        "sig",
+        0
+      ],
+      "latent_image": [
+        "lat",
+        0
+      ]
+    }
+  }
+}

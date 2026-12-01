@@ -1,0 +1,10 @@
+{
+  "width": 3840,
+  "height": 2160,
+  "frames": 120,
+  "fps": 24.0,
+  "duration": 5.0,
+  "decode": "passed",
+  "neural_rendering_verified": true,
+  "method": "Source resized/padded to1280x720, then DLSS3x Cinematic0.6 M. Silent comparison version. Not native4K."
+}

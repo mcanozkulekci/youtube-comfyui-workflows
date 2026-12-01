@@ -1,0 +1,121 @@
+{
+  "id": "",
+  "revision": 0,
+  "last_node_id": 2,
+  "last_link_id": 1,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "DLSS5Settings",
+      "pos": [
+        60,
+        60
+      ],
+      "size": [
+        360,
+        100
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "settings",
+          "type": "DLSS5_SETTINGS",
+          "links": [
+            1
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "DLSS5Settings"
+      },
+      "widgets_values": [
+        "3x (Ultra Performance)",
+        "Default",
+        "Cinematic",
+        0.6,
+        1.0,
+        1.0,
+        1.0,
+        true,
+        "M",
+        "auto",
+        0.24,
+        0,
+        ""
+      ]
+    },
+    {
+      "id": 2,
+      "type": "DLSS5EnhanceVideoFile",
+      "pos": [
+        480,
+        60
+      ],
+      "size": [
+        360,
+        100
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "settings",
+          "type": "DLSS5_SETTINGS",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "video_path",
+          "type": "STRING",
+          "links": []
+        },
+        {
+          "name": "frames",
+          "type": "INT",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "DLSS5EnhanceVideoFile"
+      },
+      "widgets_values": [
+        "wan_refiner035_720p_for_dlss.mp4",
+        "H.264",
+        "MP4",
+        "Max",
+        "wan_refiner035",
+        "dlss_raw",
+        0,
+        true,
+        true
+      ]
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      2,
+      0,
+      "DLSS5_SETTINGS"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.5,
+      "offset": [
+        0,
+        0
+      ]
+    }
+  },
+  "version": 0.4
+}

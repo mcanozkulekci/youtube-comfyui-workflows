@@ -1,0 +1,210 @@
+{
+  "sf_ext_img": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "FLUX_SF_gray1_yda_street.png"
+    }
+  },
+  "sf_to_h3": {
+    "class_type": "ResizeImageMaskNode",
+    "inputs": {
+      "input": [
+        "sf_ext_img",
+        0
+      ],
+      "resize_type": "scale dimensions",
+      "scale_method": "lanczos",
+      "resize_type.width": 1344,
+      "resize_type.height": 768,
+      "resize_type.crop": "center"
+    }
+  },
+  "m_unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "MiniMax_H3_FL2VA_pruned_nvfp4.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "m_lora": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "model": [
+        "m_unet",
+        0
+      ],
+      "lora_name": "minimax_h3_fl2v_turbo_4step_v1.0_768p_comfyui_bf16.safetensors",
+      "strength_model": 1.0
+    }
+  },
+  "m_clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+      "type": "minimax",
+      "device": "default"
+    }
+  },
+  "m_vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_video_vae_fp16.safetensors"
+    }
+  },
+  "m_avae": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+    }
+  },
+  "s_i2v": {
+    "class_type": "MiniMaxH3ImageToVideo",
+    "inputs": {
+      "clip": [
+        "m_clip",
+        0
+      ],
+      "vae": [
+        "m_vae",
+        0
+      ],
+      "prompt": "integrated_multimodal_description: [Shot 1] Live-action, cinematic. Ultra realistic cinematic architectural presentation of YDA Center in Ankara, beside Dumlupinar Boulevard. Preserve the exact architecture and camera composition of the reference: a monumental saddle-shaped tower with a sweeping concave roofline, curved blue-grey glass curtain wall, fine vertical metal mullions and a large elevated urban void and arch approximately 35 metres high. Photographic glass reflections of the sky and neighboring city, subtle interior depth behind glazing, realistic concrete and stone, physically plausible materials. Warm late-afternoon golden-hour sunlight, soft blue sky, restrained atmospheric perspective, balanced highlights and rich natural shadows. Replace simplified tree masses with realistic trees rooted in the ground, connected trunks and natural foliage; preserve the positions and scale of existing landscaping and roads. Elegant, measured cinematic camera movement follows the supplied architectural previz shot. Stable building geometry and consistent window grid throughout, realistic scale, detailed but restrained premium architecture film, natural colour grading, crisp facade detail. No added signs, logos, captions or watermark.\n\noverall_soundscape: Quiet outdoor city ambience, distant soft traffic, gentle breeze through leaves. No speech, no cave echoes, no dripping water.\n\nnon_diegetic_music: N/A\nCamera motion: a very slow and steady street-level dolly forward, keeping the low-angle view of the curved glass facade. Natural trees remain rooted and coherent. Preserve architecture.",
+      "width": 1344,
+      "height": 768,
+      "length": 73,
+      "first_frame": [
+        "sf_to_h3",
+        0
+      ]
+    }
+  },
+  "s_guider": {
+    "class_type": "BasicGuider",
+    "inputs": {
+      "model": [
+        "m_lora",
+        0
+      ],
+      "conditioning": [
+        "s_i2v",
+        0
+      ]
+    }
+  },
+  "s_ksel": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+      "sampler_name": "res_multistep"
+    }
+  },
+  "s_sched": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+      "model": [
+        "m_lora",
+        0
+      ],
+      "scheduler": "simple",
+      "steps": 4,
+      "denoise": 1.0
+    }
+  },
+  "s_noise": {
+    "class_type": "RandomNoise",
+    "inputs": {
+      "noise_seed": 61
+    }
+  },
+  "s_sample": {
+    "class_type": "SamplerCustomAdvanced",
+    "inputs": {
+      "noise": [
+        "s_noise",
+        0
+      ],
+      "guider": [
+        "s_guider",
+        0
+      ],
+      "sampler": [
+        "s_ksel",
+        0
+      ],
+      "sigmas": [
+        "s_sched",
+        0
+      ],
+      "latent_image": [
+        "s_i2v",
+        1
+      ]
+    }
+  },
+  "o_dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "s_sample",
+        0
+      ],
+      "vae": [
+        "m_vae",
+        0
+      ]
+    }
+  },
+  "o_adec": {
+    "class_type": "VAEDecodeAudio",
+    "inputs": {
+      "samples": [
+        "s_sample",
+        0
+      ],
+      "vae": [
+        "m_avae",
+        0
+      ]
+    }
+  },
+  "o_grain": {
+    "class_type": "RSFilmGrain",
+    "inputs": {
+      "images": [
+        "o_dec",
+        0
+      ],
+      "intensity": 0.05,
+      "grain_size": 1.5,
+      "color_amount": 0.3,
+      "highlight_protection": 0.5,
+      "seed": 0
+    }
+  },
+  "o_video": {
+    "class_type": "CreateVideo",
+    "inputs": {
+      "images": [
+        "o_grain",
+        0
+      ],
+      "audio": [
+        "o_adec",
+        0
+      ],
+      "fps": 24,
+      "bit_depth": 8
+    }
+  },
+  "o_save": {
+    "class_type": "SaveVideo",
+    "inputs": {
+      "video": [
+        "o_video",
+        0
+      ],
+      "filename_prefix": "gray_previz_v1/yda/h3_i2v/gray1_yda_street",
+      "format": "auto",
+      "codec": "auto"
+    }
+  }
+}

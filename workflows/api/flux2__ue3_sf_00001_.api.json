@@ -1,0 +1,211 @@
+{
+  "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "flux2-dev-nvfp4.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "mistral_3_small_flux2_fp4_mixed.safetensors",
+      "type": "flux2",
+      "device": "default"
+    }
+  },
+  "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "flux2-vae.safetensors"
+    }
+  },
+  "vid": {
+    "class_type": "LoadVideo",
+    "inputs": {
+      "file": "ue_fight_s3_41.mp4"
+    },
+    "is_changed": [
+      1789070045.6671724
+    ]
+  },
+  "comp": {
+    "class_type": "GetVideoComponents",
+    "inputs": {
+      "video": [
+        "vid",
+        0
+      ]
+    }
+  },
+  "f0": {
+    "class_type": "ImageFromBatch",
+    "inputs": {
+      "image": [
+        "comp",
+        0
+      ],
+      "batch_index": 0,
+      "length": 1
+    }
+  },
+  "f0s": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "f0",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "width": 1536,
+      "height": 640,
+      "crop": "center"
+    }
+  },
+  "enc0": {
+    "class_type": "VAEEncode",
+    "inputs": {
+      "pixels": [
+        "f0s",
+        0
+      ],
+      "vae": [
+        "vae",
+        0
+      ]
+    }
+  },
+  "txt": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "Photorealistic cinematic film still. The first image is a real-time game-engine (Unreal Engine) render: keep its exact camera angle, framing, composition, character placement, poses, scale, lighting direction and colours, and re-render it as real live-action footage with real human skin, real cloth, real hair and photographic lighting. Cinematic live-action night exterior shot on a digital cinema camera with an anamorphic lens, 2.39:1 widescreen, shallow depth of field, moody teal-and-magenta color grade with deep clean blacks and soft volumetric fog. Two men fight bare-handed in front of a small bar at night: one in a dark hooded sweatshirt and black pants, the other with long dark hair tied back, wearing a dark bomber jacket over a light shirt and dark trousers. They trade punches and a high kick, block, dodge and circle each other with fast, grounded martial-arts movement. Behind them a brick facade with a doorway, a glowing red neon tube above the door, a bright blue neon tube on the left and a magenta neon tube on the right, a small \"POZNAN\" neon sign, wet asphalt reflecting the neon, drifting fog, tiny floating dust particles in the light. Real human skin with pores and sweat, real cloth with folds, realistic hair, natural motion blur on fast limbs, rim light from the neon tubes, slight film grain, photorealistic, 24fps. Same camera angle and framing as the input, one continuous shot.",
+      "clip": [
+        "clip",
+        0
+      ]
+    }
+  },
+  "fg": {
+    "class_type": "FluxGuidance",
+    "inputs": {
+      "conditioning": [
+        "txt",
+        0
+      ],
+      "guidance": 4.0
+    }
+  },
+  "ref0": {
+    "class_type": "ReferenceLatent",
+    "inputs": {
+      "conditioning": [
+        "fg",
+        0
+      ],
+      "latent": [
+        "enc0",
+        0
+      ]
+    }
+  },
+  "noise": {
+    "class_type": "RandomNoise",
+    "inputs": {
+      "noise_seed": 7
+    }
+  },
+  "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+      "sampler_name": "euler"
+    }
+  },
+  "sig": {
+    "class_type": "Flux2Scheduler",
+    "inputs": {
+      "steps": 8,
+      "width": 1536,
+      "height": 640
+    }
+  },
+  "lat": {
+    "class_type": "EmptyFlux2LatentImage",
+    "inputs": {
+      "width": 1536,
+      "height": 640,
+      "batch_size": 1
+    }
+  },
+  "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "sca",
+        0
+      ],
+      "vae": [
+        "vae",
+        0
+      ]
+    }
+  },
+  "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "dec",
+        0
+      ],
+      "filename_prefix": "flux2/ue3_sf"
+    }
+  },
+  "lora": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "model": [
+        "unet",
+        0
+      ],
+      "lora_name": "Flux2TurboComfyv2.safetensors",
+      "strength_model": 1.0
+    }
+  },
+  "guider": {
+    "class_type": "BasicGuider",
+    "inputs": {
+      "model": [
+        "lora",
+        0
+      ],
+      "conditioning": [
+        "ref0",
+        0
+      ]
+    }
+  },
+  "sca": {
+    "class_type": "SamplerCustomAdvanced",
+    "inputs": {
+      "noise": [
+        "noise",
+        0
+      ],
+      "guider": [
+        "guider",
+        0
+      ],
+      "sampler": [
+        "samp",
+        0
+      ],
+      "sigmas": [
+        "sig",
+        0
+      ],
+      "latent_image": [
+        "lat",
+        0
+      ]
+    }
+  }
+}

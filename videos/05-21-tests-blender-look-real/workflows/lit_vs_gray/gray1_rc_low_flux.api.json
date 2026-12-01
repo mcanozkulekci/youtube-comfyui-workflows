@@ -1,0 +1,197 @@
+{
+  "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "flux2-dev-nvfp4.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "mistral_3_small_flux2_fp4_mixed.safetensors",
+      "type": "flux2",
+      "device": "default"
+    }
+  },
+  "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "flux2-vae.safetensors"
+    }
+  },
+  "vid": {
+    "class_type": "LoadVideo",
+    "inputs": {
+      "file": "gray1_rc_low_121.mp4"
+    }
+  },
+  "comp": {
+    "class_type": "GetVideoComponents",
+    "inputs": {
+      "video": [
+        "vid",
+        0
+      ]
+    }
+  },
+  "f0": {
+    "class_type": "ImageFromBatch",
+    "inputs": {
+      "image": [
+        "comp",
+        0
+      ],
+      "batch_index": 0,
+      "length": 1
+    }
+  },
+  "f0s": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "f0",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "width": 1344,
+      "height": 768,
+      "crop": "center"
+    }
+  },
+  "enc0": {
+    "class_type": "VAEEncode",
+    "inputs": {
+      "pixels": [
+        "f0s",
+        0
+      ],
+      "vae": [
+        "vae",
+        0
+      ]
+    }
+  },
+  "txt": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "The input is a neutral gray clay architectural previz. Replace only its gray materials and neutral studio illumination with the photographic materials and lighting described below. Preserve the exact camera position, lens, perspective, framing, silhouette, all object screen positions and sizes, and architectural geometry. Do not zoom, crop, rotate or redesign the scene. Ultra realistic cinematic interior architecture presentation of an empty red illuminated industrial corridor. Keep the exact narrow corridor dimensions, straight walls, repeated rectangular columns and ceiling beams, existing light fixtures, and camera composition. Rich deep red practical lighting, subtle rough plaster and concrete grain, dark metal structure, naturally reflective damp floor with restrained reflections. Premium location cinematography, physically believable materials, controlled highlights, soft shadow detail, stable architectural lines and continuous gentle camera motion. Preserve the red and black palette and the enclosed interior; do not add windows, outdoor scenery, people, furniture or signs. No horror events, no smoke clouds, no flashing lights, no text or watermark. Slow forward tracking from a low camera near the reflective floor with a subtle rise.",
+      "clip": [
+        "clip",
+        0
+      ]
+    }
+  },
+  "fg": {
+    "class_type": "FluxGuidance",
+    "inputs": {
+      "conditioning": [
+        "txt",
+        0
+      ],
+      "guidance": 4.0
+    }
+  },
+  "ref0": {
+    "class_type": "ReferenceLatent",
+    "inputs": {
+      "conditioning": [
+        "fg",
+        0
+      ],
+      "latent": [
+        "enc0",
+        0
+      ]
+    }
+  },
+  "noise": {
+    "class_type": "RandomNoise",
+    "inputs": {
+      "noise_seed": 7
+    }
+  },
+  "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+      "sampler_name": "euler"
+    }
+  },
+  "sig": {
+    "class_type": "Flux2Scheduler",
+    "inputs": {
+      "steps": 20,
+      "width": 1344,
+      "height": 768
+    }
+  },
+  "lat": {
+    "class_type": "EmptyFlux2LatentImage",
+    "inputs": {
+      "width": 1344,
+      "height": 768,
+      "batch_size": 1
+    }
+  },
+  "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "sca",
+        0
+      ],
+      "vae": [
+        "vae",
+        0
+      ]
+    }
+  },
+  "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "dec",
+        0
+      ],
+      "filename_prefix": "gray_previz_v1/rc/flux/gray1_rc_low_sf"
+    }
+  },
+  "guider": {
+    "class_type": "BasicGuider",
+    "inputs": {
+      "model": [
+        "unet",
+        0
+      ],
+      "conditioning": [
+        "ref0",
+        0
+      ]
+    }
+  },
+  "sca": {
+    "class_type": "SamplerCustomAdvanced",
+    "inputs": {
+      "noise": [
+        "noise",
+        0
+      ],
+      "guider": [
+        "guider",
+        0
+      ],
+      "sampler": [
+        "samp",
+        0
+      ],
+      "sigmas": [
+        "sig",
+        0
+      ],
+      "latent_image": [
+        "lat",
+        0
+      ]
+    }
+  }
+}

@@ -1,0 +1,790 @@
+{
+  "BasicGuider": [
+    "blender_h3__da3__cafeman_00001_.mp4",
+    "blender_h3__da3__hahman_00001_.mp4",
+    "blender_h3__da3__lion_00001_.mp4",
+    "blender_h3__da3__ue1_00001_.mp4",
+    "blender_h3__da3__ue2c_00001_.mp4",
+    "flux2__cafeman_sf_00001_.png",
+    "flux2__hahman_sf_00001_.png",
+    "flux2__lion_sf_00001_.png",
+    "flux2__porsche_sf_00001_.png",
+    "flux2__ue1_sf_00001_.png",
+    "flux2__ue3_sf_00001_.png"
+  ],
+  "BasicScheduler": [
+    "blender_h3__da3__cafeman_00001_.mp4",
+    "blender_h3__da3__hahman_00001_.mp4",
+    "blender_h3__da3__lion_00001_.mp4",
+    "blender_h3__da3__ue1_00001_.mp4",
+    "blender_h3__da3__ue2c_00001_.mp4"
+  ],
+  "CFGGuider": [
+    "blender_ltx25__flux__lion_00001_.mp4",
+    "blender_ltx25__flux__porsche_00001_.mp4",
+    "blender_ltx25__flux_da3__cafeman_00001_.mp4",
+    "blender_ltx25__flux_da3__hahman_00001_.mp4",
+    "ltx25_cafe__cafe_ing25_seed7_00001_.mp4"
+  ],
+  "CLIPLoader": [
+    "blender_h3__da3__cafeman_00001_.mp4",
+    "blender_h3__da3__hahman_00001_.mp4",
+    "blender_h3__da3__lion_00001_.mp4",
+    "blender_h3__da3__ue1_00001_.mp4",
+    "blender_h3__da3__ue2c_00001_.mp4",
+    "blender_ltx25__flux__lion_00001_.mp4",
+    "blender_ltx25__flux__porsche_00001_.mp4",
+    "blender_ltx25__flux_da3__cafeman_00001_.mp4",
+    "blender_ltx25__flux_da3__hahman_00001_.mp4",
+    "flux2__cafeman_sf_00001_.png",
+    "flux2__hahman_sf_00001_.png",
+    "flux2__lion_sf_00001_.png",
+    "flux2__porsche_sf_00001_.png",
+    "flux2__ue1_sf_00001_.png",
+    "flux2__ue3_sf_00001_.png",
+    "ltx25_cafe__cafe_ing25_seed7_00001_.mp4",
+    "wan_animate__cafeman_00001_.mp4",
+    "wan_animate__ue3_00001_.mp4",
+    "wan_vace__car3d_00001_.mp4",
+    "wan_vace__dragon_00001_.mp4",
+    "wan_vace__lion_00001_.mp4",
+    "wan_vace__porsche_00001_.mp4",
+    "wan_vace_both__cafeman_00001_.mp4",
+    "wan_vace_both__ue3_00001_.mp4"
+  ],
+  "CLIPTextEncode": [
+    "blender_ltx25__flux__lion_00001_.mp4",
+    "blender_ltx25__flux__porsche_00001_.mp4",
+    "blender_ltx25__flux_da3__cafeman_00001_.mp4",
+    "blender_ltx25__flux_da3__hahman_00001_.mp4",
+    "flux2__cafeman_sf_00001_.png",
+    "flux2__hahman_sf_00001_.png",
+    "flux2__lion_sf_00001_.png",
+    "flux2__porsche_sf_00001_.png",
+    "flux2__ue1_sf_00001_.png",
+    "flux2__ue3_sf_00001_.png",
+    "ltx25_cafe__cafe_ing25_seed7_00001_.mp4",
+    "wan_animate__cafeman_00001_.mp4",
+    "wan_animate__ue3_00001_.mp4",
+    "wan_vace__car3d_00001_.mp4",
+    "wan_vace__dragon_00001_.mp4",
+    "wan_vace__lion_00001_.mp4",
+    "wan_vace__porsche_00001_.mp4",
+    "wan_vace_both__cafeman_00001_.mp4",
+    "wan_vace_both__ue3_00001_.mp4"
+  ],
+  "CLIPVisionEncode": [
+    "wan_animate__cafeman_00001_.mp4",
+    "wan_animate__ue3_00001_.mp4"
+  ],
+  "CLIPVisionLoader": [
+    "wan_animate__cafeman_00001_.mp4",
+    "wan_animate__ue3_00001_.mp4"
+  ],
+  "CannyEdgePreprocessor": [
+    "blender_ltx25__flux__lion_00001_.mp4",
+    "blender_ltx25__flux__porsche_00001_.mp4",
+    "blender_ltx25__flux_da3__cafeman_00001_.mp4",
+    "blender_ltx25__flux_da3__hahman_00001_.mp4"
+  ],
+  "ComfyMathExpression": [
+    "blender_ltx25__flux__lion_00001_.mp4",
+    "blender_ltx25__flux__porsche_00001_.mp4",
+    "blender_ltx25__flux_da3__cafeman_00001_.mp4",
+    "blender_ltx25__flux_da3__hahman_00001_.mp4",
+    "ltx25_cafe__cafe_ing25_seed7_00001_.mp4"
+  ],
+  "ComfyNotNode": [
+    "blender_ltx25__flux__lion_00001_.mp4",
+    "blender_ltx25__flux__porsche_00001_.mp4",
+    "blender_ltx25__flux_da3__cafeman_00001_.mp4",
+    "blender_ltx25__flux_da3__hahman_00001_.mp4",
+    "ltx25_cafe__cafe_ing25_seed7_00001_.mp4"
+  ],
+  "ComfySwitchNode": [
+    "blender_ltx25__flux__lion_00001_.mp4",
+    "blender_ltx25__flux__porsche_00001_.mp4",
+    "blender_ltx25__flux_da3__cafeman_00001_.mp4",
+    "blender_ltx25__flux_da3__hahman_00001_.mp4",
+    "ltx25_cafe__cafe_ing25_seed7_00001_.mp4"
+  ],
+  "CreateVideo": [
+    "blender_h3__da3__cafeman_00001_.mp4",
+    "blender_h3__da3__hahman_00001_.mp4",
+    "blender_h3__da3__lion_00001_.mp4",
+    "blender_h3__da3__ue1_00001_.mp4",
+    "blender_h3__da3__ue2c_00001_.mp4",
+    "blender_ltx25__flux__lion_00001_.mp4",
+    "blender_ltx25__flux__porsche_00001_.mp4",
+    "blender_ltx25__flux_da3__cafeman_00001_.mp4",
+    "blender_ltx25__flux_da3__hahman_00001_.mp4",
+    "extras__man1hc_dwpose_00001_.mp4",
+    "ltx25_cafe__cafe_ing25_seed7_00001_.mp4",
+    "wan_animate__cafeman_00001_.mp4",
+    "wan_animate__ue3_00001_.mp4",
+    "wan_vace__car3d_00001_.mp4",
+    "wan_vace__dragon_00001_.mp4",
+    "wan_vace__lion_00001_.mp4",
+    "wan_vace__porsche_00001_.mp4",
+    "wan_vace_both__cafeman_00001_.mp4",
+    "wan_vace_both__ue3_00001_.mp4"
+  ],
+  "DA3Inference": [
+    "blender_h3__da3__cafeman_00001_.mp4",
+    "blender_h3__da3__hahman_00001_.mp4",
+    "blender_h3__da3__lion_00001_.mp4",
+    "blender_h3__da3__ue1_00001_.mp4",
+    "blender_h3__da3__ue2c_00001_.mp4",
+    "blender_ltx25__flux_da3__cafeman_00001_.mp4",
+    "blender_ltx25__flux_da3__hahman_00001_.mp4",
+    "wan_vace_both__cafeman_00001_.mp4",
+    "wan_vace_both__ue3_00001_.mp4"
+  ],
+  "DA3Render": [
+    "blender_h3__da3__cafeman_00001_.mp4",
+    "blender_h3__da3__hahman_00001_.mp4",
+    "blender_h3__da3__lion_00001_.mp4",
+    "blender_h3__da3__ue1_00001_.mp4",
+    "blender_h3__da3__ue2c_00001_.mp4",
+    "blender_ltx25__flux_da3__cafeman_00001_.mp4",
+    "blender_ltx25__flux_da3__hahman_00001_.mp4",
+    "wan_vace_both__cafeman_00001_.mp4",
+    "wan_vace_both__ue3_00001_.mp4"
+  ],
+  "DWPreprocessor": [
+    "blender_ltx25__flux__lion_00001_.mp4",
+    "blender_ltx25__flux__porsche_00001_.mp4",
+    "blender_ltx25__flux_da3__cafeman_00001_.mp4",
+    "blender_ltx25__flux_da3__hahman_00001_.mp4",
+    "extras__man1hc_dwpose_00001_.mp4",
+    "wan_animate__cafeman_00001_.mp4",
+    "wan_animate__ue3_00001_.mp4",
+    "wan_vace_both__cafeman_00001_.mp4",
+    "wan_vace_both__ue3_00001_.mp4"
+  ],
+  "EmptyFlux2LatentImage": [
+    "flux2__cafeman_sf_00001_.png",
+    "flux2__hahman_sf_00001_.png",
+    "flux2__lion_sf_00001_.png",
+    "flux2__porsche_sf_00001_.png",
+    "flux2__ue1_sf_00001_.png",
+    "flux2__ue3_sf_00001_.png"
+  ],
+  "EmptyLTXVLatentVideo": [
+    "blender_ltx25__flux__lion_00001_.mp4",
+    "blender_ltx25__flux__porsche_00001_.mp4",
+    "blender_ltx25__flux_da3__cafeman_00001_.mp4",
+    "blender_ltx25__flux_da3__hahman_00001_.mp4",
+    "ltx25_cafe__cafe_ing25_seed7_00001_.mp4"
+  ],
+  "Flux2Scheduler": [
+    "flux2__cafeman_sf_00001_.png",
+    "flux2__hahman_sf_00001_.png",
+    "flux2__lion_sf_00001_.png",
+    "flux2__porsche_sf_00001_.png",
+    "flux2__ue1_sf_00001_.png",
+    "flux2__ue3_sf_00001_.png"
+  ],
+  "FluxGuidance": [
+    "flux2__cafeman_sf_00001_.png",
+    "flux2__hahman_sf_00001_.png",
+    "flux2__lion_sf_00001_.png",
+    "flux2__porsche_sf_00001_.png",
+    "flux2__ue1_sf_00001_.png",
+    "flux2__ue3_sf_00001_.png"
+  ],
+  "GemmaAPITextEncode": [
+    "blender_ltx25__flux__lion_00001_.mp4",
+    "blender_ltx25__flux__porsche_00001_.mp4",
+    "blender_ltx25__flux_da3__cafeman_00001_.mp4",
+    "blender_ltx25__flux_da3__hahman_00001_.mp4",
+    "ltx25_cafe__cafe_ing25_seed7_00001_.mp4"
+  ],
+  "GetImageSize": [
+    "blender_ltx25__flux__lion_00001_.mp4",
+    "blender_ltx25__flux__porsche_00001_.mp4",
+    "blender_ltx25__flux_da3__cafeman_00001_.mp4",
+    "blender_ltx25__flux_da3__hahman_00001_.mp4",
+    "ltx25_cafe__cafe_ing25_seed7_00001_.mp4"
+  ],
+  "GetVideoComponents": [
+    "blender_h3__da3__cafeman_00001_.mp4",
+    "blender_h3__da3__hahman_00001_.mp4",
+    "blender_h3__da3__lion_00001_.mp4",
+    "blender_h3__da3__ue1_00001_.mp4",
+    "blender_h3__da3__ue2c_00001_.mp4",
+    "blender_ltx25__flux__lion_00001_.mp4",
+    "blender_ltx25__flux__porsche_00001_.mp4",
+    "blender_ltx25__flux_da3__cafeman_00001_.mp4",
+    "blender_ltx25__flux_da3__hahman_00001_.mp4",
+    "extras__man1hc_dwpose_00001_.mp4",
+    "flux2__cafeman_sf_00001_.png",
+    "flux2__hahman_sf_00001_.png",
+    "flux2__lion_sf_00001_.png",
+    "flux2__porsche_sf_00001_.png",
+    "flux2__ue1_sf_00001_.png",
+    "flux2__ue3_sf_00001_.png",
+    "ltx25_cafe__cafe_ing25_seed7_00001_.mp4",
+    "wan_animate__cafeman_00001_.mp4",
+    "wan_animate__ue3_00001_.mp4",
+    "wan_vace__car3d_00001_.mp4",
+    "wan_vace__dragon_00001_.mp4",
+    "wan_vace__lion_00001_.mp4",
+    "wan_vace__porsche_00001_.mp4",
+    "wan_vace_both__cafeman_00001_.mp4",
+    "wan_vace_both__ue3_00001_.mp4"
+  ],
+  "ImageBlend": [
+    "wan_vace_both__cafeman_00001_.mp4",
+    "wan_vace_both__ue3_00001_.mp4"
+  ],
+  "ImageBlur": [
+    "ltx25_cafe__cafe_ing25_seed7_00001_.mp4"
+  ],
+  "ImageFromBatch": [
+    "blender_h3__da3__cafeman_00001_.mp4",
+    "blender_h3__da3__hahman_00001_.mp4",
+    "blender_h3__da3__lion_00001_.mp4",
+    "blender_h3__da3__ue1_00001_.mp4",
+    "blender_h3__da3__ue2c_00001_.mp4",
+    "extras__man1hc_dwpose_00001_.mp4",
+    "flux2__cafeman_sf_00001_.png",
+    "flux2__hahman_sf_00001_.png",
+    "flux2__lion_sf_00001_.png",
+    "flux2__porsche_sf_00001_.png",
+    "flux2__ue1_sf_00001_.png",
+    "flux2__ue3_sf_00001_.png",
+    "wan_animate__cafeman_00001_.mp4",
+    "wan_animate__ue3_00001_.mp4",
+    "wan_vace__car3d_00001_.mp4",
+    "wan_vace__dragon_00001_.mp4",
+    "wan_vace__lion_00001_.mp4",
+    "wan_vace__porsche_00001_.mp4",
+    "wan_vace_both__cafeman_00001_.mp4",
+    "wan_vace_both__ue3_00001_.mp4"
+  ],
+  "ImageScale": [
+    "flux2__cafeman_sf_00001_.png",
+    "flux2__hahman_sf_00001_.png",
+    "flux2__lion_sf_00001_.png",
+    "flux2__porsche_sf_00001_.png",
+    "flux2__ue1_sf_00001_.png",
+    "flux2__ue3_sf_00001_.png",
+    "wan_animate__cafeman_00001_.mp4",
+    "wan_animate__ue3_00001_.mp4",
+    "wan_vace__car3d_00001_.mp4",
+    "wan_vace__dragon_00001_.mp4",
+    "wan_vace__lion_00001_.mp4",
+    "wan_vace__porsche_00001_.mp4",
+    "wan_vace_both__cafeman_00001_.mp4",
+    "wan_vace_both__ue3_00001_.mp4"
+  ],
+  "ImageScaleToTotalPixels": [
+    "flux2__cafeman_sf_00001_.png"
+  ],
+  "KSampler": [
+    "wan_animate__cafeman_00001_.mp4",
+    "wan_animate__ue3_00001_.mp4"
+  ],
+  "KSamplerAdvanced": [
+    "wan_vace__car3d_00001_.mp4",
+    "wan_vace__dragon_00001_.mp4",
+    "wan_vace__lion_00001_.mp4",
+    "wan_vace__porsche_00001_.mp4",
+    "wan_vace_both__cafeman_00001_.mp4",
+    "wan_vace_both__ue3_00001_.mp4"
+  ],
+  "KSamplerSelect": [
+    "blender_h3__da3__cafeman_00001_.mp4",
+    "blender_h3__da3__hahman_00001_.mp4",
+    "blender_h3__da3__lion_00001_.mp4",
+    "blender_h3__da3__ue1_00001_.mp4",
+    "blender_h3__da3__ue2c_00001_.mp4",
+    "blender_ltx25__flux__lion_00001_.mp4",
+    "blender_ltx25__flux__porsche_00001_.mp4",
+    "blender_ltx25__flux_da3__cafeman_00001_.mp4",
+    "blender_ltx25__flux_da3__hahman_00001_.mp4",
+    "flux2__cafeman_sf_00001_.png",
+    "flux2__hahman_sf_00001_.png",
+    "flux2__lion_sf_00001_.png",
+    "flux2__porsche_sf_00001_.png",
+    "flux2__ue1_sf_00001_.png",
+    "flux2__ue3_sf_00001_.png",
+    "ltx25_cafe__cafe_ing25_seed7_00001_.mp4"
+  ],
+  "LTXAddVideoICLoRAGuide": [
+    "blender_ltx25__flux__lion_00001_.mp4",
+    "blender_ltx25__flux__porsche_00001_.mp4",
+    "blender_ltx25__flux_da3__cafeman_00001_.mp4",
+    "blender_ltx25__flux_da3__hahman_00001_.mp4",
+    "ltx25_cafe__cafe_ing25_seed7_00001_.mp4"
+  ],
+  "LTXFloatToInt": [
+    "blender_ltx25__flux__lion_00001_.mp4",
+    "blender_ltx25__flux__porsche_00001_.mp4",
+    "blender_ltx25__flux_da3__cafeman_00001_.mp4",
+    "blender_ltx25__flux_da3__hahman_00001_.mp4",
+    "ltx25_cafe__cafe_ing25_seed7_00001_.mp4"
+  ],
+  "LTXICLoRALoaderModelOnly": [
+    "blender_ltx25__flux__lion_00001_.mp4",
+    "blender_ltx25__flux__porsche_00001_.mp4",
+    "blender_ltx25__flux_da3__cafeman_00001_.mp4",
+    "blender_ltx25__flux_da3__hahman_00001_.mp4",
+    "ltx25_cafe__cafe_ing25_seed7_00001_.mp4"
+  ],
+  "LTXVAudioVAEDecode": [
+    "blender_ltx25__flux__lion_00001_.mp4",
+    "blender_ltx25__flux__porsche_00001_.mp4",
+    "blender_ltx25__flux_da3__cafeman_00001_.mp4",
+    "blender_ltx25__flux_da3__hahman_00001_.mp4",
+    "ltx25_cafe__cafe_ing25_seed7_00001_.mp4"
+  ],
+  "LTXVConcatAVLatent": [
+    "blender_ltx25__flux__lion_00001_.mp4",
+    "blender_ltx25__flux__porsche_00001_.mp4",
+    "blender_ltx25__flux_da3__cafeman_00001_.mp4",
+    "blender_ltx25__flux_da3__hahman_00001_.mp4",
+    "ltx25_cafe__cafe_ing25_seed7_00001_.mp4"
+  ],
+  "LTXVConditioning": [
+    "blender_ltx25__flux__lion_00001_.mp4",
+    "blender_ltx25__flux__porsche_00001_.mp4",
+    "blender_ltx25__flux_da3__cafeman_00001_.mp4",
+    "blender_ltx25__flux_da3__hahman_00001_.mp4",
+    "ltx25_cafe__cafe_ing25_seed7_00001_.mp4"
+  ],
+  "LTXVCropGuides": [
+    "blender_ltx25__flux__lion_00001_.mp4",
+    "blender_ltx25__flux__porsche_00001_.mp4",
+    "blender_ltx25__flux_da3__cafeman_00001_.mp4",
+    "blender_ltx25__flux_da3__hahman_00001_.mp4",
+    "ltx25_cafe__cafe_ing25_seed7_00001_.mp4"
+  ],
+  "LTXVEmptyLatentAudio": [
+    "blender_ltx25__flux__lion_00001_.mp4",
+    "blender_ltx25__flux__porsche_00001_.mp4",
+    "blender_ltx25__flux_da3__cafeman_00001_.mp4",
+    "blender_ltx25__flux_da3__hahman_00001_.mp4",
+    "ltx25_cafe__cafe_ing25_seed7_00001_.mp4"
+  ],
+  "LTXVImgToVideoInplace": [
+    "blender_ltx25__flux__lion_00001_.mp4",
+    "blender_ltx25__flux__porsche_00001_.mp4",
+    "blender_ltx25__flux_da3__cafeman_00001_.mp4",
+    "blender_ltx25__flux_da3__hahman_00001_.mp4",
+    "ltx25_cafe__cafe_ing25_seed7_00001_.mp4"
+  ],
+  "LTXVLatentUpsampler": [
+    "blender_ltx25__flux__lion_00001_.mp4",
+    "blender_ltx25__flux__porsche_00001_.mp4",
+    "blender_ltx25__flux_da3__cafeman_00001_.mp4",
+    "blender_ltx25__flux_da3__hahman_00001_.mp4",
+    "ltx25_cafe__cafe_ing25_seed7_00001_.mp4"
+  ],
+  "LTXVSeparateAVLatent": [
+    "blender_ltx25__flux__lion_00001_.mp4",
+    "blender_ltx25__flux__porsche_00001_.mp4",
+    "blender_ltx25__flux_da3__cafeman_00001_.mp4",
+    "blender_ltx25__flux_da3__hahman_00001_.mp4",
+    "ltx25_cafe__cafe_ing25_seed7_00001_.mp4"
+  ],
+  "LatentUpscaleModelLoader": [
+    "blender_ltx25__flux__lion_00001_.mp4",
+    "blender_ltx25__flux__porsche_00001_.mp4",
+    "blender_ltx25__flux_da3__cafeman_00001_.mp4",
+    "blender_ltx25__flux_da3__hahman_00001_.mp4",
+    "ltx25_cafe__cafe_ing25_seed7_00001_.mp4"
+  ],
+  "LoadDA3Model": [
+    "blender_h3__da3__cafeman_00001_.mp4",
+    "blender_h3__da3__hahman_00001_.mp4",
+    "blender_h3__da3__lion_00001_.mp4",
+    "blender_h3__da3__ue1_00001_.mp4",
+    "blender_h3__da3__ue2c_00001_.mp4",
+    "blender_ltx25__flux_da3__cafeman_00001_.mp4",
+    "blender_ltx25__flux_da3__hahman_00001_.mp4",
+    "wan_vace_both__cafeman_00001_.mp4",
+    "wan_vace_both__ue3_00001_.mp4"
+  ],
+  "LoadImage": [
+    "blender_h3__da3__cafeman_00001_.mp4",
+    "blender_h3__da3__hahman_00001_.mp4",
+    "blender_h3__da3__lion_00001_.mp4",
+    "blender_h3__da3__ue1_00001_.mp4",
+    "blender_h3__da3__ue2c_00001_.mp4",
+    "blender_ltx25__flux__lion_00001_.mp4",
+    "blender_ltx25__flux__porsche_00001_.mp4",
+    "blender_ltx25__flux_da3__cafeman_00001_.mp4",
+    "blender_ltx25__flux_da3__hahman_00001_.mp4",
+    "flux2__cafeman_sf_00001_.png",
+    "ltx25_cafe__cafe_ing25_seed7_00001_.mp4",
+    "wan_animate__cafeman_00001_.mp4",
+    "wan_animate__ue3_00001_.mp4",
+    "wan_vace__car3d_00001_.mp4",
+    "wan_vace__dragon_00001_.mp4",
+    "wan_vace__lion_00001_.mp4",
+    "wan_vace__porsche_00001_.mp4",
+    "wan_vace_both__cafeman_00001_.mp4",
+    "wan_vace_both__ue3_00001_.mp4"
+  ],
+  "LoadVideo": [
+    "blender_h3__da3__cafeman_00001_.mp4",
+    "blender_h3__da3__hahman_00001_.mp4",
+    "blender_h3__da3__lion_00001_.mp4",
+    "blender_h3__da3__ue1_00001_.mp4",
+    "blender_h3__da3__ue2c_00001_.mp4",
+    "blender_ltx25__flux__lion_00001_.mp4",
+    "blender_ltx25__flux__porsche_00001_.mp4",
+    "blender_ltx25__flux_da3__cafeman_00001_.mp4",
+    "blender_ltx25__flux_da3__hahman_00001_.mp4",
+    "extras__man1hc_dwpose_00001_.mp4",
+    "flux2__cafeman_sf_00001_.png",
+    "flux2__hahman_sf_00001_.png",
+    "flux2__lion_sf_00001_.png",
+    "flux2__porsche_sf_00001_.png",
+    "flux2__ue1_sf_00001_.png",
+    "flux2__ue3_sf_00001_.png",
+    "ltx25_cafe__cafe_ing25_seed7_00001_.mp4",
+    "wan_animate__cafeman_00001_.mp4",
+    "wan_animate__ue3_00001_.mp4",
+    "wan_vace__car3d_00001_.mp4",
+    "wan_vace__dragon_00001_.mp4",
+    "wan_vace__lion_00001_.mp4",
+    "wan_vace__porsche_00001_.mp4",
+    "wan_vace_both__cafeman_00001_.mp4",
+    "wan_vace_both__ue3_00001_.mp4"
+  ],
+  "LoadVideoDepthAnythingModel": [
+    "blender_ltx25__flux__lion_00001_.mp4",
+    "blender_ltx25__flux__porsche_00001_.mp4",
+    "ltx25_cafe__cafe_ing25_seed7_00001_.mp4",
+    "wan_vace__car3d_00001_.mp4",
+    "wan_vace__dragon_00001_.mp4",
+    "wan_vace__lion_00001_.mp4",
+    "wan_vace__porsche_00001_.mp4"
+  ],
+  "LoraLoaderModelOnly": [
+    "blender_h3__da3__cafeman_00001_.mp4",
+    "blender_h3__da3__hahman_00001_.mp4",
+    "blender_h3__da3__lion_00001_.mp4",
+    "blender_h3__da3__ue1_00001_.mp4",
+    "blender_h3__da3__ue2c_00001_.mp4",
+    "flux2__cafeman_sf_00001_.png",
+    "flux2__hahman_sf_00001_.png",
+    "flux2__ue1_sf_00001_.png",
+    "flux2__ue3_sf_00001_.png"
+  ],
+  "ManualSigmas": [
+    "blender_ltx25__flux__lion_00001_.mp4",
+    "blender_ltx25__flux__porsche_00001_.mp4",
+    "blender_ltx25__flux_da3__cafeman_00001_.mp4",
+    "blender_ltx25__flux_da3__hahman_00001_.mp4",
+    "ltx25_cafe__cafe_ing25_seed7_00001_.mp4"
+  ],
+  "MiniMaxH3FunControlNetApply": [
+    "blender_h3__da3__cafeman_00001_.mp4",
+    "blender_h3__da3__hahman_00001_.mp4",
+    "blender_h3__da3__lion_00001_.mp4",
+    "blender_h3__da3__ue1_00001_.mp4",
+    "blender_h3__da3__ue2c_00001_.mp4"
+  ],
+  "MiniMaxH3ImageToVideo": [
+    "blender_h3__da3__cafeman_00001_.mp4",
+    "blender_h3__da3__hahman_00001_.mp4",
+    "blender_h3__da3__lion_00001_.mp4",
+    "blender_h3__da3__ue1_00001_.mp4",
+    "blender_h3__da3__ue2c_00001_.mp4"
+  ],
+  "ModelPatchLoader": [
+    "blender_h3__da3__cafeman_00001_.mp4",
+    "blender_h3__da3__hahman_00001_.mp4",
+    "blender_h3__da3__lion_00001_.mp4",
+    "blender_h3__da3__ue1_00001_.mp4",
+    "blender_h3__da3__ue2c_00001_.mp4"
+  ],
+  "ModelSamplingSD3": [
+    "wan_animate__cafeman_00001_.mp4",
+    "wan_animate__ue3_00001_.mp4",
+    "wan_vace__car3d_00001_.mp4",
+    "wan_vace__dragon_00001_.mp4",
+    "wan_vace__lion_00001_.mp4",
+    "wan_vace__porsche_00001_.mp4",
+    "wan_vace_both__cafeman_00001_.mp4",
+    "wan_vace_both__ue3_00001_.mp4"
+  ],
+  "PreviewAny": [
+    "blender_ltx25__flux__lion_00001_.mp4",
+    "blender_ltx25__flux__porsche_00001_.mp4",
+    "blender_ltx25__flux_da3__cafeman_00001_.mp4",
+    "blender_ltx25__flux_da3__hahman_00001_.mp4",
+    "ltx25_cafe__cafe_ing25_seed7_00001_.mp4"
+  ],
+  "PreviewImage": [
+    "blender_h3__da3__cafeman_00001_.mp4",
+    "blender_h3__da3__hahman_00001_.mp4",
+    "blender_h3__da3__lion_00001_.mp4",
+    "blender_h3__da3__ue1_00001_.mp4",
+    "blender_h3__da3__ue2c_00001_.mp4"
+  ],
+  "PrimitiveBoolean": [
+    "blender_ltx25__flux__lion_00001_.mp4",
+    "blender_ltx25__flux__porsche_00001_.mp4",
+    "blender_ltx25__flux_da3__cafeman_00001_.mp4",
+    "blender_ltx25__flux_da3__hahman_00001_.mp4",
+    "ltx25_cafe__cafe_ing25_seed7_00001_.mp4"
+  ],
+  "PrimitiveStringMultiline": [
+    "blender_ltx25__flux__lion_00001_.mp4",
+    "blender_ltx25__flux__porsche_00001_.mp4",
+    "blender_ltx25__flux_da3__cafeman_00001_.mp4",
+    "blender_ltx25__flux_da3__hahman_00001_.mp4",
+    "ltx25_cafe__cafe_ing25_seed7_00001_.mp4"
+  ],
+  "RSFilmGrain": [
+    "blender_h3__da3__cafeman_00001_.mp4",
+    "blender_h3__da3__hahman_00001_.mp4",
+    "blender_h3__da3__lion_00001_.mp4",
+    "blender_h3__da3__ue1_00001_.mp4",
+    "blender_h3__da3__ue2c_00001_.mp4"
+  ],
+  "RandomNoise": [
+    "blender_h3__da3__cafeman_00001_.mp4",
+    "blender_h3__da3__hahman_00001_.mp4",
+    "blender_h3__da3__lion_00001_.mp4",
+    "blender_h3__da3__ue1_00001_.mp4",
+    "blender_h3__da3__ue2c_00001_.mp4",
+    "blender_ltx25__flux__lion_00001_.mp4",
+    "blender_ltx25__flux__porsche_00001_.mp4",
+    "blender_ltx25__flux_da3__cafeman_00001_.mp4",
+    "blender_ltx25__flux_da3__hahman_00001_.mp4",
+    "flux2__cafeman_sf_00001_.png",
+    "flux2__hahman_sf_00001_.png",
+    "flux2__lion_sf_00001_.png",
+    "flux2__porsche_sf_00001_.png",
+    "flux2__ue1_sf_00001_.png",
+    "flux2__ue3_sf_00001_.png",
+    "ltx25_cafe__cafe_ing25_seed7_00001_.mp4"
+  ],
+  "ReferenceLatent": [
+    "flux2__cafeman_sf_00001_.png",
+    "flux2__hahman_sf_00001_.png",
+    "flux2__lion_sf_00001_.png",
+    "flux2__porsche_sf_00001_.png",
+    "flux2__ue1_sf_00001_.png",
+    "flux2__ue3_sf_00001_.png"
+  ],
+  "RepeatImageBatch": [
+    "ltx25_cafe__cafe_ing25_seed7_00001_.mp4"
+  ],
+  "ResizeImageMaskNode": [
+    "blender_h3__da3__cafeman_00001_.mp4",
+    "blender_h3__da3__hahman_00001_.mp4",
+    "blender_h3__da3__lion_00001_.mp4",
+    "blender_h3__da3__ue1_00001_.mp4",
+    "blender_h3__da3__ue2c_00001_.mp4",
+    "blender_ltx25__flux__lion_00001_.mp4",
+    "blender_ltx25__flux__porsche_00001_.mp4",
+    "blender_ltx25__flux_da3__cafeman_00001_.mp4",
+    "blender_ltx25__flux_da3__hahman_00001_.mp4",
+    "ltx25_cafe__cafe_ing25_seed7_00001_.mp4"
+  ],
+  "SamplerCustomAdvanced": [
+    "blender_h3__da3__cafeman_00001_.mp4",
+    "blender_h3__da3__hahman_00001_.mp4",
+    "blender_h3__da3__lion_00001_.mp4",
+    "blender_h3__da3__ue1_00001_.mp4",
+    "blender_h3__da3__ue2c_00001_.mp4",
+    "blender_ltx25__flux__lion_00001_.mp4",
+    "blender_ltx25__flux__porsche_00001_.mp4",
+    "blender_ltx25__flux_da3__cafeman_00001_.mp4",
+    "blender_ltx25__flux_da3__hahman_00001_.mp4",
+    "flux2__cafeman_sf_00001_.png",
+    "flux2__hahman_sf_00001_.png",
+    "flux2__lion_sf_00001_.png",
+    "flux2__porsche_sf_00001_.png",
+    "flux2__ue1_sf_00001_.png",
+    "flux2__ue3_sf_00001_.png",
+    "ltx25_cafe__cafe_ing25_seed7_00001_.mp4"
+  ],
+  "SaveImage": [
+    "flux2__cafeman_sf_00001_.png",
+    "flux2__hahman_sf_00001_.png",
+    "flux2__lion_sf_00001_.png",
+    "flux2__porsche_sf_00001_.png",
+    "flux2__ue1_sf_00001_.png",
+    "flux2__ue3_sf_00001_.png"
+  ],
+  "SaveVideo": [
+    "blender_h3__da3__cafeman_00001_.mp4",
+    "blender_h3__da3__hahman_00001_.mp4",
+    "blender_h3__da3__lion_00001_.mp4",
+    "blender_h3__da3__ue1_00001_.mp4",
+    "blender_h3__da3__ue2c_00001_.mp4",
+    "blender_ltx25__flux__lion_00001_.mp4",
+    "blender_ltx25__flux__porsche_00001_.mp4",
+    "blender_ltx25__flux_da3__cafeman_00001_.mp4",
+    "blender_ltx25__flux_da3__hahman_00001_.mp4",
+    "extras__man1hc_dwpose_00001_.mp4",
+    "ltx25_cafe__cafe_ing25_seed7_00001_.mp4",
+    "wan_animate__cafeman_00001_.mp4",
+    "wan_animate__ue3_00001_.mp4",
+    "wan_vace__car3d_00001_.mp4",
+    "wan_vace__dragon_00001_.mp4",
+    "wan_vace__lion_00001_.mp4",
+    "wan_vace__porsche_00001_.mp4",
+    "wan_vace_both__cafeman_00001_.mp4",
+    "wan_vace_both__ue3_00001_.mp4"
+  ],
+  "StringContains": [
+    "blender_ltx25__flux__lion_00001_.mp4",
+    "blender_ltx25__flux__porsche_00001_.mp4",
+    "blender_ltx25__flux_da3__cafeman_00001_.mp4",
+    "blender_ltx25__flux_da3__hahman_00001_.mp4",
+    "ltx25_cafe__cafe_ing25_seed7_00001_.mp4"
+  ],
+  "TextGenerateLTX2Prompt": [
+    "blender_ltx25__flux__lion_00001_.mp4",
+    "blender_ltx25__flux__porsche_00001_.mp4",
+    "blender_ltx25__flux_da3__cafeman_00001_.mp4",
+    "blender_ltx25__flux_da3__hahman_00001_.mp4",
+    "ltx25_cafe__cafe_ing25_seed7_00001_.mp4"
+  ],
+  "TrimVideoLatent": [
+    "wan_animate__cafeman_00001_.mp4",
+    "wan_animate__ue3_00001_.mp4",
+    "wan_vace__car3d_00001_.mp4",
+    "wan_vace__dragon_00001_.mp4",
+    "wan_vace__lion_00001_.mp4",
+    "wan_vace__porsche_00001_.mp4",
+    "wan_vace_both__cafeman_00001_.mp4",
+    "wan_vace_both__ue3_00001_.mp4"
+  ],
+  "UNETLoader": [
+    "blender_h3__da3__cafeman_00001_.mp4",
+    "blender_h3__da3__hahman_00001_.mp4",
+    "blender_h3__da3__lion_00001_.mp4",
+    "blender_h3__da3__ue1_00001_.mp4",
+    "blender_h3__da3__ue2c_00001_.mp4",
+    "blender_ltx25__flux__lion_00001_.mp4",
+    "blender_ltx25__flux__porsche_00001_.mp4",
+    "blender_ltx25__flux_da3__cafeman_00001_.mp4",
+    "blender_ltx25__flux_da3__hahman_00001_.mp4",
+    "flux2__cafeman_sf_00001_.png",
+    "flux2__hahman_sf_00001_.png",
+    "flux2__lion_sf_00001_.png",
+    "flux2__porsche_sf_00001_.png",
+    "flux2__ue1_sf_00001_.png",
+    "flux2__ue3_sf_00001_.png",
+    "ltx25_cafe__cafe_ing25_seed7_00001_.mp4"
+  ],
+  "UnetLoaderGGUF": [
+    "wan_animate__cafeman_00001_.mp4",
+    "wan_animate__ue3_00001_.mp4",
+    "wan_vace__car3d_00001_.mp4",
+    "wan_vace__dragon_00001_.mp4",
+    "wan_vace__lion_00001_.mp4",
+    "wan_vace__porsche_00001_.mp4",
+    "wan_vace_both__cafeman_00001_.mp4",
+    "wan_vace_both__ue3_00001_.mp4"
+  ],
+  "VAEDecode": [
+    "blender_h3__da3__cafeman_00001_.mp4",
+    "blender_h3__da3__hahman_00001_.mp4",
+    "blender_h3__da3__lion_00001_.mp4",
+    "blender_h3__da3__ue1_00001_.mp4",
+    "blender_h3__da3__ue2c_00001_.mp4",
+    "flux2__cafeman_sf_00001_.png",
+    "flux2__hahman_sf_00001_.png",
+    "flux2__lion_sf_00001_.png",
+    "flux2__porsche_sf_00001_.png",
+    "flux2__ue1_sf_00001_.png",
+    "flux2__ue3_sf_00001_.png",
+    "wan_animate__cafeman_00001_.mp4",
+    "wan_animate__ue3_00001_.mp4",
+    "wan_vace__car3d_00001_.mp4",
+    "wan_vace__dragon_00001_.mp4",
+    "wan_vace__lion_00001_.mp4",
+    "wan_vace__porsche_00001_.mp4",
+    "wan_vace_both__cafeman_00001_.mp4",
+    "wan_vace_both__ue3_00001_.mp4"
+  ],
+  "VAEDecodeAudio": [
+    "blender_h3__da3__cafeman_00001_.mp4",
+    "blender_h3__da3__hahman_00001_.mp4",
+    "blender_h3__da3__lion_00001_.mp4",
+    "blender_h3__da3__ue1_00001_.mp4",
+    "blender_h3__da3__ue2c_00001_.mp4"
+  ],
+  "VAEDecodeTiled": [
+    "blender_ltx25__flux__lion_00001_.mp4",
+    "blender_ltx25__flux__porsche_00001_.mp4",
+    "blender_ltx25__flux_da3__cafeman_00001_.mp4",
+    "blender_ltx25__flux_da3__hahman_00001_.mp4",
+    "ltx25_cafe__cafe_ing25_seed7_00001_.mp4"
+  ],
+  "VAEEncode": [
+    "flux2__cafeman_sf_00001_.png",
+    "flux2__hahman_sf_00001_.png",
+    "flux2__lion_sf_00001_.png",
+    "flux2__porsche_sf_00001_.png",
+    "flux2__ue1_sf_00001_.png",
+    "flux2__ue3_sf_00001_.png"
+  ],
+  "VAELoader": [
+    "blender_h3__da3__cafeman_00001_.mp4",
+    "blender_h3__da3__hahman_00001_.mp4",
+    "blender_h3__da3__lion_00001_.mp4",
+    "blender_h3__da3__ue1_00001_.mp4",
+    "blender_h3__da3__ue2c_00001_.mp4",
+    "blender_ltx25__flux__lion_00001_.mp4",
+    "blender_ltx25__flux__porsche_00001_.mp4",
+    "blender_ltx25__flux_da3__cafeman_00001_.mp4",
+    "blender_ltx25__flux_da3__hahman_00001_.mp4",
+    "flux2__cafeman_sf_00001_.png",
+    "flux2__hahman_sf_00001_.png",
+    "flux2__lion_sf_00001_.png",
+    "flux2__porsche_sf_00001_.png",
+    "flux2__ue1_sf_00001_.png",
+    "flux2__ue3_sf_00001_.png",
+    "ltx25_cafe__cafe_ing25_seed7_00001_.mp4",
+    "wan_animate__cafeman_00001_.mp4",
+    "wan_animate__ue3_00001_.mp4",
+    "wan_vace__car3d_00001_.mp4",
+    "wan_vace__dragon_00001_.mp4",
+    "wan_vace__lion_00001_.mp4",
+    "wan_vace__porsche_00001_.mp4",
+    "wan_vace_both__cafeman_00001_.mp4",
+    "wan_vace_both__ue3_00001_.mp4"
+  ],
+  "VideoDepthAnythingOutput": [
+    "blender_ltx25__flux__lion_00001_.mp4",
+    "blender_ltx25__flux__porsche_00001_.mp4",
+    "ltx25_cafe__cafe_ing25_seed7_00001_.mp4",
+    "wan_vace__car3d_00001_.mp4",
+    "wan_vace__dragon_00001_.mp4",
+    "wan_vace__lion_00001_.mp4",
+    "wan_vace__porsche_00001_.mp4"
+  ],
+  "VideoDepthAnythingProcess": [
+    "blender_ltx25__flux__lion_00001_.mp4",
+    "blender_ltx25__flux__porsche_00001_.mp4",
+    "ltx25_cafe__cafe_ing25_seed7_00001_.mp4",
+    "wan_vace__car3d_00001_.mp4",
+    "wan_vace__dragon_00001_.mp4",
+    "wan_vace__lion_00001_.mp4",
+    "wan_vace__porsche_00001_.mp4"
+  ],
+  "WanAnimateToVideo": [
+    "wan_animate__cafeman_00001_.mp4",
+    "wan_animate__ue3_00001_.mp4"
+  ],
+  "WanVaceToVideo": [
+    "wan_vace__car3d_00001_.mp4",
+    "wan_vace__dragon_00001_.mp4",
+    "wan_vace__lion_00001_.mp4",
+    "wan_vace__porsche_00001_.mp4",
+    "wan_vace_both__cafeman_00001_.mp4",
+    "wan_vace_both__ue3_00001_.mp4"
+  ]
+}

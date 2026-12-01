@@ -1,0 +1,187 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "frames": 1376,
+  "fps": 24.0,
+  "duration": 57.333333,
+  "decode": "passed",
+  "sections": [
+    {
+      "label": "BLENDER / ORIGINAL",
+      "filename": "concrete_wall_5s.mp4",
+      "startSeconds": 0.0,
+      "endSeconds": 5.0,
+      "sourceFirstFrame": 0,
+      "sourceLastFrame": 119,
+      "sourceFrames": 120,
+      "shownFrames": 120,
+      "allSourceFramesShown": true
+    },
+    {
+      "label": "BLENDER / DLSS 4K SOURCE",
+      "filename": "blender_previz_dlss4k.mp4",
+      "startSeconds": 5.75,
+      "endSeconds": 10.75,
+      "sourceFirstFrame": 0,
+      "sourceLastFrame": 119,
+      "sourceFrames": 120,
+      "shownFrames": 120,
+      "allSourceFramesShown": true
+    },
+    {
+      "label": "WAN VACE / ORIGINAL",
+      "filename": "wan_vace_wall_v1.mp4",
+      "startSeconds": 11.5,
+      "endSeconds": 16.541666666666668,
+      "sourceFirstFrame": 0,
+      "sourceLastFrame": 120,
+      "sourceFrames": 121,
+      "shownFrames": 121,
+      "allSourceFramesShown": true
+    },
+    {
+      "label": "WAN VACE / DLSS 4K SOURCE",
+      "filename": "wan_vace_dlss4k.mp4",
+      "startSeconds": 17.291666666666668,
+      "endSeconds": 22.333333333333332,
+      "sourceFirstFrame": 0,
+      "sourceLastFrame": 120,
+      "sourceFrames": 121,
+      "shownFrames": 121,
+      "allSourceFramesShown": true
+    },
+    {
+      "label": "H3 / ORIGINAL",
+      "filename": "h3_depth.mp4",
+      "startSeconds": 23.083333333333332,
+      "endSeconds": 28.25,
+      "sourceFirstFrame": 0,
+      "sourceLastFrame": 123,
+      "sourceFrames": 124,
+      "shownFrames": 124,
+      "allSourceFramesShown": true
+    },
+    {
+      "label": "H3 / DLSS 4K SOURCE",
+      "filename": "h3_depth_dlss4k.mp4",
+      "startSeconds": 29.0,
+      "endSeconds": 34.166666666666664,
+      "sourceFirstFrame": 0,
+      "sourceLastFrame": 123,
+      "sourceFrames": 124,
+      "shownFrames": 124,
+      "allSourceFramesShown": true
+    },
+    {
+      "label": "LTX 2.3 / ORIGINAL",
+      "filename": "ltx23_depth.mp4",
+      "startSeconds": 34.916666666666664,
+      "endSeconds": 39.958333333333336,
+      "sourceFirstFrame": 0,
+      "sourceLastFrame": 120,
+      "sourceFrames": 121,
+      "shownFrames": 121,
+      "allSourceFramesShown": true
+    },
+    {
+      "label": "LTX 2.3 / DLSS 4K SOURCE",
+      "filename": "ltx23_depth_dlss4k.mp4",
+      "startSeconds": 40.708333333333336,
+      "endSeconds": 45.75,
+      "sourceFirstFrame": 0,
+      "sourceLastFrame": 120,
+      "sourceFrames": 121,
+      "shownFrames": 121,
+      "allSourceFramesShown": true
+    },
+    {
+      "label": "RGB REFINER / ORIGINAL",
+      "filename": "wan_refiner035.mp4",
+      "startSeconds": 46.5,
+      "endSeconds": 51.541666666666664,
+      "sourceFirstFrame": 0,
+      "sourceLastFrame": 120,
+      "sourceFrames": 121,
+      "shownFrames": 121,
+      "allSourceFramesShown": true
+    },
+    {
+      "label": "RGB REFINER / DLSS 4K SOURCE",
+      "filename": "wan_refiner035_dlss4k.mp4",
+      "startSeconds": 52.291666666666664,
+      "endSeconds": 57.333333333333336,
+      "sourceFirstFrame": 0,
+      "sourceLastFrame": 120,
+      "sourceFrames": 121,
+      "shownFrames": 121,
+      "allSourceFramesShown": true
+    }
+  ],
+  "transitions": [
+    {
+      "outputStartFrame": 120,
+      "frames": 18,
+      "oldHeldFrame": 119,
+      "newHeldFrame": 0,
+      "overlapsSourceMotion": false
+    },
+    {
+      "outputStartFrame": 258,
+      "frames": 18,
+      "oldHeldFrame": 119,
+      "newHeldFrame": 0,
+      "overlapsSourceMotion": false
+    },
+    {
+      "outputStartFrame": 397,
+      "frames": 18,
+      "oldHeldFrame": 120,
+      "newHeldFrame": 0,
+      "overlapsSourceMotion": false
+    },
+    {
+      "outputStartFrame": 536,
+      "frames": 18,
+      "oldHeldFrame": 120,
+      "newHeldFrame": 0,
+      "overlapsSourceMotion": false
+    },
+    {
+      "outputStartFrame": 678,
+      "frames": 18,
+      "oldHeldFrame": 123,
+      "newHeldFrame": 0,
+      "overlapsSourceMotion": false
+    },
+    {
+      "outputStartFrame": 820,
+      "frames": 18,
+      "oldHeldFrame": 123,
+      "newHeldFrame": 0,
+      "overlapsSourceMotion": false
+    },
+    {
+      "outputStartFrame": 959,
+      "frames": 18,
+      "oldHeldFrame": 120,
+      "newHeldFrame": 0,
+      "overlapsSourceMotion": false
+    },
+    {
+      "outputStartFrame": 1098,
+      "frames": 18,
+      "oldHeldFrame": 120,
+      "newHeldFrame": 0,
+      "overlapsSourceMotion": false
+    },
+    {
+      "outputStartFrame": 1237,
+      "frames": 18,
+      "oldHeldFrame": 120,
+      "newHeldFrame": 0,
+      "overlapsSourceMotion": false
+    }
+  ],
+  "delivery": "1080p24fps edit; 4K sources downsampled for this viewing copy; full-resolution originals remain separately downloadable.",
+  "audio": "Silent unified visual review; original audio remains in standalone clips."
+}

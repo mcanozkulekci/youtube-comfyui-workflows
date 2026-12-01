@@ -1,0 +1,23 @@
+{
+  "width": 1920,
+  "height": 540,
+  "frames": 120,
+  "fps": 24.0,
+  "duration": 5.0,
+  "decode": "passed",
+  "panels": 2,
+  "panelSize": [
+    960,
+    540
+  ],
+  "sources": [
+    {
+      "label": "Blender source",
+      "filename": "rgb121.mp4"
+    },
+    {
+      "label": "Wan2.2 VACE",
+      "filename": "wan_vace.mp4"
+    }
+  ]
+}

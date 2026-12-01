@@ -1,0 +1,63 @@
+{
+ "1": {
+  "class_type": "VHS_LoadVideo",
+  "inputs": {
+   "video": "p911_night_window.mp4",
+   "force_rate": 0.0,
+   "custom_width": 0,
+   "custom_height": 0,
+   "frame_load_cap": 0,
+   "skip_first_frames": 0,
+   "select_every_nth": 1,
+   "format": "AnimateDiff"
+  }
+ },
+ "2": {
+  "class_type": "RIFE VFI",
+  "inputs": {
+   "ckpt_name": "rife49.pth",
+   "frames": [
+    "1",
+    0
+   ],
+   "clear_cache_after_n_frames": 10,
+   "multiplier": 5,
+   "fast_mode": false,
+   "ensemble": true,
+   "scale_factor": 1.0,
+   "dtype": "float32",
+   "torch_compile": false,
+   "batch_size": 1
+  }
+ },
+ "3": {
+  "class_type": "VHS_SelectEveryNthImage",
+  "inputs": {
+   "images": [
+    "2",
+    0
+   ],
+   "select_every_nth": 4,
+   "skip_first_images": 0
+  }
+ },
+ "4": {
+  "class_type": "VHS_VideoCombine",
+  "inputs": {
+   "images": [
+    "3",
+    0
+   ],
+   "frame_rate": 30.0,
+   "loop_count": 0,
+   "filename_prefix": "p911_rife/window",
+   "format": "video/h264-mp4",
+   "pix_fmt": "yuv420p",
+   "crf": 14,
+   "save_metadata": false,
+   "trim_to_audio": false,
+   "pingpong": false,
+   "save_output": true
+  }
+ }
+}

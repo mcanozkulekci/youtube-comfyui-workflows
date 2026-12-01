@@ -1,0 +1,151 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "frames": 1100,
+  "fps": 24.0,
+  "duration": 45.833333,
+  "decode": "passed",
+  "sections": [
+    {
+      "label": "BLENDER / ORIGINAL",
+      "filename": "rgb121.mp4",
+      "startSeconds": 0.0,
+      "endSeconds": 5.041666666666667,
+      "sourceFirstFrame": 0,
+      "sourceLastFrame": 120,
+      "sourceFrames": 121,
+      "shownFrames": 121,
+      "allSourceFramesShown": true
+    },
+    {
+      "label": "BLENDER / DLSS 4K SOURCE",
+      "filename": "blender_previz_dlss4k.mp4",
+      "startSeconds": 5.791666666666667,
+      "endSeconds": 10.833333333333334,
+      "sourceFirstFrame": 0,
+      "sourceLastFrame": 120,
+      "sourceFrames": 121,
+      "shownFrames": 121,
+      "allSourceFramesShown": true
+    },
+    {
+      "label": "WAN VACE / ORIGINAL",
+      "filename": "wan_vace.mp4",
+      "startSeconds": 11.583333333333334,
+      "endSeconds": 16.625,
+      "sourceFirstFrame": 0,
+      "sourceLastFrame": 120,
+      "sourceFrames": 121,
+      "shownFrames": 121,
+      "allSourceFramesShown": true
+    },
+    {
+      "label": "WAN VACE / DLSS 4K SOURCE",
+      "filename": "wan_vace_dlss4k.mp4",
+      "startSeconds": 17.375,
+      "endSeconds": 22.416666666666668,
+      "sourceFirstFrame": 0,
+      "sourceLastFrame": 120,
+      "sourceFrames": 121,
+      "shownFrames": 121,
+      "allSourceFramesShown": true
+    },
+    {
+      "label": "H3 / ORIGINAL",
+      "filename": "h3_depth.mp4",
+      "startSeconds": 23.166666666666668,
+      "endSeconds": 28.333333333333332,
+      "sourceFirstFrame": 0,
+      "sourceLastFrame": 123,
+      "sourceFrames": 124,
+      "shownFrames": 124,
+      "allSourceFramesShown": true
+    },
+    {
+      "label": "H3 / DLSS 4K SOURCE",
+      "filename": "h3_depth_dlss4k.mp4",
+      "startSeconds": 29.083333333333332,
+      "endSeconds": 34.25,
+      "sourceFirstFrame": 0,
+      "sourceLastFrame": 123,
+      "sourceFrames": 124,
+      "shownFrames": 124,
+      "allSourceFramesShown": true
+    },
+    {
+      "label": "LTX 2.3 / ORIGINAL",
+      "filename": "ltx23_depth.mp4",
+      "startSeconds": 35.0,
+      "endSeconds": 40.041666666666664,
+      "sourceFirstFrame": 0,
+      "sourceLastFrame": 120,
+      "sourceFrames": 121,
+      "shownFrames": 121,
+      "allSourceFramesShown": true
+    },
+    {
+      "label": "LTX 2.3 / DLSS 4K SOURCE",
+      "filename": "ltx23_depth_dlss4k.mp4",
+      "startSeconds": 40.791666666666664,
+      "endSeconds": 45.833333333333336,
+      "sourceFirstFrame": 0,
+      "sourceLastFrame": 120,
+      "sourceFrames": 121,
+      "shownFrames": 121,
+      "allSourceFramesShown": true
+    }
+  ],
+  "transitions": [
+    {
+      "outputStartFrame": 121,
+      "frames": 18,
+      "oldHeldFrame": 120,
+      "newHeldFrame": 0,
+      "overlapsSourceMotion": false
+    },
+    {
+      "outputStartFrame": 260,
+      "frames": 18,
+      "oldHeldFrame": 120,
+      "newHeldFrame": 0,
+      "overlapsSourceMotion": false
+    },
+    {
+      "outputStartFrame": 399,
+      "frames": 18,
+      "oldHeldFrame": 120,
+      "newHeldFrame": 0,
+      "overlapsSourceMotion": false
+    },
+    {
+      "outputStartFrame": 538,
+      "frames": 18,
+      "oldHeldFrame": 120,
+      "newHeldFrame": 0,
+      "overlapsSourceMotion": false
+    },
+    {
+      "outputStartFrame": 680,
+      "frames": 18,
+      "oldHeldFrame": 123,
+      "newHeldFrame": 0,
+      "overlapsSourceMotion": false
+    },
+    {
+      "outputStartFrame": 822,
+      "frames": 18,
+      "oldHeldFrame": 123,
+      "newHeldFrame": 0,
+      "overlapsSourceMotion": false
+    },
+    {
+      "outputStartFrame": 961,
+      "frames": 18,
+      "oldHeldFrame": 120,
+      "newHeldFrame": 0,
+      "overlapsSourceMotion": false
+    }
+  ],
+  "delivery": "1080p24fps edit; 4K sources downsampled for this viewing copy; full-resolution originals remain separately downloadable.",
+  "audio": "Silent unified visual review; original audio remains in standalone clips."
+}

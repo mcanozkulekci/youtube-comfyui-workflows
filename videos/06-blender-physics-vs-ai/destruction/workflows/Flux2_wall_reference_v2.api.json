@@ -1,0 +1,208 @@
+{
+  "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "flux2-dev-nvfp4.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "mistral_3_small_flux2_fp4_mixed.safetensors",
+      "type": "flux2",
+      "device": "default"
+    }
+  },
+  "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "flux2-vae.safetensors"
+    }
+  },
+  "vid": {
+    "class_type": "LoadVideo",
+    "inputs": {
+      "file": "destruction_wall_previz.mp4"
+    }
+  },
+  "comp": {
+    "class_type": "GetVideoComponents",
+    "inputs": {
+      "video": [
+        "vid",
+        0
+      ]
+    }
+  },
+  "f0": {
+    "class_type": "ImageFromBatch",
+    "inputs": {
+      "image": [
+        "comp",
+        0
+      ],
+      "batch_index": 0,
+      "length": 1
+    }
+  },
+  "f0s": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "f0",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "width": 1024,
+      "height": 576,
+      "crop": "center"
+    }
+  },
+  "enc0": {
+    "class_type": "VAEEncode",
+    "inputs": {
+      "pixels": [
+        "f0s",
+        0
+      ],
+      "vae": [
+        "vae",
+        0
+      ]
+    }
+  },
+  "txt": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "Edit the supplied image in place. Preserve exact framing, camera and object geometry. Improve only realistic materials and lighting. A six meter wide freestanding cast concrete wall on a dark industrial concrete floor, one burnt-orange heavy steel free-flying smooth sphere in the near left foreground, with absolutely no cable, rope, chain, hook, attachment or support. Preserve the exact camera, wall silhouette, sphere position and scale. Real rough grey concrete, subtle aggregate, a few fine hairline cracks, brushed scratched metal, cinematic warm key light and cool rim light, featureless dark empty background, no visible studio equipment, no people, no writing.",
+      "clip": [
+        "clip",
+        0
+      ]
+    }
+  },
+  "fg": {
+    "class_type": "FluxGuidance",
+    "inputs": {
+      "conditioning": [
+        "txt",
+        0
+      ],
+      "guidance": 4.0
+    }
+  },
+  "ref0": {
+    "class_type": "ReferenceLatent",
+    "inputs": {
+      "conditioning": [
+        "fg",
+        0
+      ],
+      "latent": [
+        "enc0",
+        0
+      ]
+    }
+  },
+  "noise": {
+    "class_type": "RandomNoise",
+    "inputs": {
+      "noise_seed": 7
+    }
+  },
+  "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+      "sampler_name": "euler"
+    }
+  },
+  "sig": {
+    "class_type": "Flux2Scheduler",
+    "inputs": {
+      "steps": 8,
+      "width": 1024,
+      "height": 576
+    }
+  },
+  "lat": {
+    "class_type": "EmptyFlux2LatentImage",
+    "inputs": {
+      "width": 1024,
+      "height": 576,
+      "batch_size": 1
+    }
+  },
+  "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "sca",
+        0
+      ],
+      "vae": [
+        "vae",
+        0
+      ]
+    }
+  },
+  "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "dec",
+        0
+      ],
+      "filename_prefix": "flux2/destruction_wall_sf"
+    }
+  },
+  "lora": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "model": [
+        "unet",
+        0
+      ],
+      "lora_name": "Flux2TurboComfyv2.safetensors",
+      "strength_model": 1.0
+    }
+  },
+  "guider": {
+    "class_type": "BasicGuider",
+    "inputs": {
+      "model": [
+        "lora",
+        0
+      ],
+      "conditioning": [
+        "ref0",
+        0
+      ]
+    }
+  },
+  "sca": {
+    "class_type": "SamplerCustomAdvanced",
+    "inputs": {
+      "noise": [
+        "noise",
+        0
+      ],
+      "guider": [
+        "guider",
+        0
+      ],
+      "sampler": [
+        "samp",
+        0
+      ],
+      "sigmas": [
+        "sig",
+        0
+      ],
+      "latent_image": [
+        "lat",
+        0
+      ]
+    }
+  }
+}

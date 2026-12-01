@@ -1,0 +1,48 @@
+{
+  "date": "2026-09-19",
+  "blender": "5.2.2 LTS",
+  "shards": 135,
+  "source": {
+    "width": 960,
+    "height": 540,
+    "frames": 120,
+    "fps": 24
+  },
+  "depth": {
+    "source": "Blender camera Z, not estimated",
+    "mapping": "white near 6m, black far 30m, Raw color transform",
+    "frames": 121,
+    "padding": "last source frame repeated once"
+  },
+  "flux": {
+    "model": "flux2-dev-nvfp4.safetensors",
+    "lora": "Flux2TurboComfyv2.safetensors",
+    "steps": 8,
+    "width": 1024,
+    "height": 576,
+    "seed": 7,
+    "selected": "v2; v1 added an unwanted cable"
+  },
+  "wan": {
+    "width": 768,
+    "height": 432,
+    "frames": 121,
+    "fps": 24,
+    "native_resolution": true,
+    "steps": 20,
+    "expert_split": "10 high + 10 low",
+    "cfg": 3.5,
+    "shift": 8,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "seed": 7,
+    "strength": 1.0,
+    "execution_seconds": 1463
+  },
+  "checks": {
+    "full_decode": "passed",
+    "frame_count_and_fps": "passed",
+    "matched_visual_samples": 9
+  },
+  "review": "User approval pending; main impact/collapse follows the guide, but post-impact ball position and individual debris drift."
+}

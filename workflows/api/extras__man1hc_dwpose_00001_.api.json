@@ -1,0 +1,69 @@
+{
+  "vid": {
+    "class_type": "LoadVideo",
+    "inputs": {
+      "file": "Car_Man_shot1_hc.mp4"
+    },
+    "is_changed": [
+      1789026202.5845623
+    ]
+  },
+  "comp": {
+    "class_type": "GetVideoComponents",
+    "inputs": {
+      "video": [
+        "vid",
+        0
+      ]
+    }
+  },
+  "trim": {
+    "class_type": "ImageFromBatch",
+    "inputs": {
+      "image": [
+        "comp",
+        0
+      ],
+      "batch_index": 0,
+      "length": 81
+    }
+  },
+  "dw": {
+    "class_type": "DWPreprocessor",
+    "inputs": {
+      "image": [
+        "trim",
+        0
+      ],
+      "detect_hand": "enable",
+      "detect_body": "enable",
+      "detect_face": "enable",
+      "resolution": 1024,
+      "bbox_detector": "yolox_l.onnx",
+      "pose_estimator": "dw-ll_ucoco_384_bs5.torchscript.pt",
+      "scale_stick_for_xinsr_cn": "disable"
+    }
+  },
+  "cv": {
+    "class_type": "CreateVideo",
+    "inputs": {
+      "images": [
+        "dw",
+        0
+      ],
+      "fps": 24.0
+    }
+  },
+  "save": {
+    "class_type": "SaveVideo",
+    "inputs": {
+      "video": [
+        "cv",
+        0
+      ],
+      "filename_prefix": "extras/man1hc_dwpose",
+      "format": "auto",
+      "codec": "auto"
+    }
+  }
+}

@@ -1,0 +1,240 @@
+{
+ "m_unet": {
+  "class_type": "UNETLoader",
+  "inputs": {
+   "unet_name": "h3\\Minimax-h3_Singularity_ref2va_Pruned_v1.3_int8.safetensors",
+   "weight_dtype": "default"
+  }
+ },
+ "m_ema": {
+  "class_type": "LoraLoaderModelOnly",
+  "inputs": {
+   "model": [
+    "m_unet",
+    0
+   ],
+   "lora_name": "h3\\minimax_h3_turbo_v4_step600_ema_pruned_comfyui.safetensors",
+   "strength_model": 1.0
+  }
+ },
+ "m_people": {
+  "class_type": "LoraLoaderModelOnly",
+  "inputs": {
+   "model": [
+    "m_ema",
+    0
+   ],
+   "lora_name": "h3\\minimax-h3-people.safetensors",
+   "strength_model": 0.8
+  }
+ },
+ "m_clip": {
+  "class_type": "CLIPLoader",
+  "inputs": {
+   "clip_name": "h3\\qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+   "type": "minimax",
+   "device": "default"
+  }
+ },
+ "m_vvae": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "h3\\minimax_h3_video_vae_fp16.safetensors"
+  }
+ },
+ "m_avae": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "h3\\minimax_h3_audio_vae_fp32.safetensors"
+  }
+ },
+ "m_patch": {
+  "class_type": "ModelPatchLoader",
+  "inputs": {
+   "name": "minimax_h3_fun_controlnet_union_pruned_int8_convrot.safetensors"
+  }
+ },
+ "r_0": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "character/character_ref_1_face_front.jpg"
+  }
+ },
+ "r_1": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "character/character_ref_2_face_34.jpg"
+  }
+ },
+ "r_2": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "character/outfit_d3_car.png"
+  }
+ },
+ "r_3": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "porsche/int_cluster.png"
+  }
+ },
+ "r_4": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "porsche/loc_night_mars.jpg"
+  }
+ },
+ "s_ref": {
+  "class_type": "MiniMaxH3ReferenceToVideo",
+  "inputs": {
+   "clip": [
+    "m_clip",
+    0
+   ],
+   "vae": [
+    "m_vvae",
+    0
+   ],
+   "audio_vae": [
+    "m_avae",
+    0
+   ],
+   "prompt": "A moody cinematic night interior shot inside the red Porsche 911 GT3, filmed from the passenger seat. the driver is the young woman from <Picture 1> and <Picture 2> — same face, long loose dark-brown wavy hair, hazel eyes — dressed exactly as in <Picture 3>: a beige double-breasted trench coat worn open over a black dress, black loafers. She sits in the driver's bucket seat in side profile, both hands on the black Alcantara steering wheel with the round instrument cluster from <Picture 4>. Behind her, through the half-open driver's window, the lit facades of Poznań's Old Market Square at blue hour turning to night, the place in <Picture 5>: wet cobblestones mirroring warm street lanterns and glowing shop windows, ornate colourful burgher houses with lit windows, a light haze slide past as soft warm bokeh; bands of lantern light sweep slowly across her face, the cluster glows faintly on her chin. She glances at the mirror, then looks ahead with calm focus and tightens her grip. Deep shadows, warm rim light, anamorphic lens, shallow depth of field, film grain. All pictures are references only: never show a studio backdrop or a still photo; every frame is in the square at night. Sound: a deep flat-six burble, muffled city ambience.",
+   "width": 1024,
+   "height": 576,
+   "length": 124,
+   "ref_image_size": "max",
+   "ref_images.ref_image_0": [
+    "r_0",
+    0
+   ],
+   "ref_images.ref_image_1": [
+    "r_1",
+    0
+   ],
+   "ref_images.ref_image_2": [
+    "r_2",
+    0
+   ],
+   "ref_images.ref_image_3": [
+    "r_3",
+    0
+   ],
+   "ref_images.ref_image_4": [
+    "r_4",
+    0
+   ]
+  }
+ },
+ "s_t8": {
+  "class_type": "MiniMaxH3DualClockSamplerT8",
+  "inputs": {
+   "model": [
+    "m_people",
+    0
+   ],
+   "av_latent": [
+    "s_ref",
+    1
+   ],
+   "steps": 8,
+   "shift_video": 12.0,
+   "shift_audio": 3.0,
+   "sampler_name": "dual_clock_euler",
+   "scheduler": "beta"
+  }
+ },
+ "s_guider": {
+  "class_type": "BasicGuider",
+  "inputs": {
+   "model": [
+    "s_t8",
+    0
+   ],
+   "conditioning": [
+    "s_ref",
+    0
+   ]
+  }
+ },
+ "s_noise": {
+  "class_type": "RandomNoise",
+  "inputs": {
+   "noise_seed": 1914
+  }
+ },
+ "s_sample": {
+  "class_type": "SamplerCustomAdvanced",
+  "inputs": {
+   "noise": [
+    "s_noise",
+    0
+   ],
+   "guider": [
+    "s_guider",
+    0
+   ],
+   "sampler": [
+    "s_t8",
+    1
+   ],
+   "sigmas": [
+    "s_t8",
+    2
+   ],
+   "latent_image": [
+    "s_ref",
+    1
+   ]
+  }
+ },
+ "o_dec": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "s_sample",
+    1
+   ],
+   "vae": [
+    "m_vvae",
+    0
+   ]
+  }
+ },
+ "o_adec": {
+  "class_type": "VAEDecodeAudio",
+  "inputs": {
+   "samples": [
+    "s_sample",
+    1
+   ],
+   "vae": [
+    "m_avae",
+    0
+   ]
+  }
+ },
+ "o_save": {
+  "class_type": "VHS_VideoCombine",
+  "inputs": {
+   "images": [
+    "o_dec",
+    0
+   ],
+   "audio": [
+    "o_adec",
+    0
+   ],
+   "frame_rate": 24,
+   "loop_count": 0,
+   "filename_prefix": "porsche_inserts/p911_night_profile",
+   "format": "video/h264-mp4",
+   "pix_fmt": "yuv420p",
+   "crf": 17,
+   "save_metadata": false,
+   "trim_to_audio": false,
+   "pingpong": false,
+   "save_output": true
+  }
+ }
+}

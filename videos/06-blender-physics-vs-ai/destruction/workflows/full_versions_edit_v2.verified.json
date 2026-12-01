@@ -1,0 +1,334 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "frames": 2534,
+  "fps": 24.0,
+  "duration": 105.583333,
+  "decode": "passed",
+  "sections": [
+    {
+      "kind": "full",
+      "label": "BLENDER / ORIGINAL",
+      "filename": "concrete_wall_5s.mp4",
+      "startSeconds": 0.0,
+      "endSeconds": 5.0,
+      "sourceFirstFrame": 0,
+      "sourceLastFrame": 119,
+      "sourceFrames": 120,
+      "shownFrames": 120,
+      "allSourceFramesShown": true,
+      "sourceWidth": 960,
+      "sourceHeight": 540,
+      "sourceFPS": 24.0
+    },
+    {
+      "kind": "detail",
+      "label": "BLENDER / 4x matched detail",
+      "startSeconds": 5.0,
+      "endSeconds": 11.0
+    },
+    {
+      "kind": "full",
+      "label": "BLENDER / DLSS 4K",
+      "filename": "blender_previz_dlss4k.mp4",
+      "startSeconds": 11.0,
+      "endSeconds": 16.0,
+      "sourceFirstFrame": 0,
+      "sourceLastFrame": 119,
+      "sourceFrames": 120,
+      "shownFrames": 120,
+      "allSourceFramesShown": true,
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "sourceFPS": 24.0
+    },
+    {
+      "kind": "full",
+      "label": "WAN VACE / ORIGINAL",
+      "filename": "wan_vace_wall_v1.mp4",
+      "startSeconds": 16.0,
+      "endSeconds": 21.041666666666668,
+      "sourceFirstFrame": 0,
+      "sourceLastFrame": 120,
+      "sourceFrames": 121,
+      "shownFrames": 121,
+      "allSourceFramesShown": true,
+      "sourceWidth": 768,
+      "sourceHeight": 432,
+      "sourceFPS": 24.0
+    },
+    {
+      "kind": "detail",
+      "label": "WAN VACE / 4x matched detail",
+      "startSeconds": 21.041666666666668,
+      "endSeconds": 27.041666666666668
+    },
+    {
+      "kind": "full",
+      "label": "WAN VACE / DLSS 4K",
+      "filename": "wan_vace_dlss4k.mp4",
+      "startSeconds": 27.041666666666668,
+      "endSeconds": 32.083333333333336,
+      "sourceFirstFrame": 0,
+      "sourceLastFrame": 120,
+      "sourceFrames": 121,
+      "shownFrames": 121,
+      "allSourceFramesShown": true,
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "sourceFPS": 24.0
+    },
+    {
+      "kind": "full",
+      "label": "H3 / ORIGINAL",
+      "filename": "h3_depth.mp4",
+      "startSeconds": 32.083333333333336,
+      "endSeconds": 37.25,
+      "sourceFirstFrame": 0,
+      "sourceLastFrame": 123,
+      "sourceFrames": 124,
+      "shownFrames": 124,
+      "allSourceFramesShown": true,
+      "sourceWidth": 1024,
+      "sourceHeight": 576,
+      "sourceFPS": 24.0
+    },
+    {
+      "kind": "detail",
+      "label": "H3 / 4x matched detail",
+      "startSeconds": 37.25,
+      "endSeconds": 43.25
+    },
+    {
+      "kind": "full",
+      "label": "H3 / DLSS 4K",
+      "filename": "h3_depth_dlss4k.mp4",
+      "startSeconds": 43.25,
+      "endSeconds": 48.416666666666664,
+      "sourceFirstFrame": 0,
+      "sourceLastFrame": 123,
+      "sourceFrames": 124,
+      "shownFrames": 124,
+      "allSourceFramesShown": true,
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "sourceFPS": 24.0
+    },
+    {
+      "kind": "full",
+      "label": "LTX 2.3 / ORIGINAL",
+      "filename": "ltx23_depth.mp4",
+      "startSeconds": 48.416666666666664,
+      "endSeconds": 53.458333333333336,
+      "sourceFirstFrame": 0,
+      "sourceLastFrame": 120,
+      "sourceFrames": 121,
+      "shownFrames": 121,
+      "allSourceFramesShown": true,
+      "sourceWidth": 1024,
+      "sourceHeight": 576,
+      "sourceFPS": 24.0
+    },
+    {
+      "kind": "detail",
+      "label": "LTX 2.3 / 4x matched detail",
+      "startSeconds": 53.458333333333336,
+      "endSeconds": 59.458333333333336
+    },
+    {
+      "kind": "full",
+      "label": "LTX 2.3 / DLSS 4K",
+      "filename": "ltx23_depth_dlss4k.mp4",
+      "startSeconds": 59.458333333333336,
+      "endSeconds": 64.5,
+      "sourceFirstFrame": 0,
+      "sourceLastFrame": 120,
+      "sourceFrames": 121,
+      "shownFrames": 121,
+      "allSourceFramesShown": true,
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "sourceFPS": 24.0
+    },
+    {
+      "kind": "full",
+      "label": "RGB REFINER / ORIGINAL",
+      "filename": "wan_refiner035.mp4",
+      "startSeconds": 64.5,
+      "endSeconds": 69.54166666666667,
+      "sourceFirstFrame": 0,
+      "sourceLastFrame": 120,
+      "sourceFrames": 121,
+      "shownFrames": 121,
+      "allSourceFramesShown": true,
+      "sourceWidth": 768,
+      "sourceHeight": 432,
+      "sourceFPS": 24.0
+    },
+    {
+      "kind": "detail",
+      "label": "RGB REFINER / 4x matched detail",
+      "startSeconds": 69.54166666666667,
+      "endSeconds": 75.54166666666667
+    },
+    {
+      "kind": "full",
+      "label": "RGB REFINER / DLSS 4K",
+      "filename": "wan_refiner035_dlss4k.mp4",
+      "startSeconds": 75.54166666666667,
+      "endSeconds": 80.58333333333333,
+      "sourceFirstFrame": 0,
+      "sourceLastFrame": 120,
+      "sourceFrames": 121,
+      "shownFrames": 121,
+      "allSourceFramesShown": true,
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "sourceFPS": 24.0
+    },
+    {
+      "kind": "comparison",
+      "label": "2-WAY / BLENDER + WAN VACE",
+      "filename": "compare_blender_vs_wan_vace.mp4",
+      "startSeconds": 80.58333333333333,
+      "endSeconds": 85.58333333333333,
+      "sourceFirstFrame": 0,
+      "sourceLastFrame": 119,
+      "sourceFrames": 120,
+      "shownFrames": 120,
+      "allSourceFramesShown": true,
+      "sourceWidth": 1920,
+      "sourceHeight": 540,
+      "sourceFPS": 24.0
+    },
+    {
+      "kind": "comparison",
+      "label": "2-WAY / BLENDER + H3",
+      "filename": "compare_blender_vs_h3_depth.mp4",
+      "startSeconds": 85.58333333333333,
+      "endSeconds": 90.58333333333333,
+      "sourceFirstFrame": 0,
+      "sourceLastFrame": 119,
+      "sourceFrames": 120,
+      "shownFrames": 120,
+      "allSourceFramesShown": true,
+      "sourceWidth": 1920,
+      "sourceHeight": 540,
+      "sourceFPS": 24.0
+    },
+    {
+      "kind": "comparison",
+      "label": "2-WAY / BLENDER + LTX 2.3",
+      "filename": "compare_blender_vs_ltx23_depth.mp4",
+      "startSeconds": 90.58333333333333,
+      "endSeconds": 95.58333333333333,
+      "sourceFirstFrame": 0,
+      "sourceLastFrame": 119,
+      "sourceFrames": 120,
+      "shownFrames": 120,
+      "allSourceFramesShown": true,
+      "sourceWidth": 1920,
+      "sourceHeight": 540,
+      "sourceFPS": 24.0
+    },
+    {
+      "kind": "comparison",
+      "label": "2-WAY / BLENDER + RGB REFINER",
+      "filename": "compare_blender_vs_wan_refiner035.mp4",
+      "startSeconds": 95.58333333333333,
+      "endSeconds": 100.58333333333333,
+      "sourceFirstFrame": 0,
+      "sourceLastFrame": 119,
+      "sourceFrames": 120,
+      "shownFrames": 120,
+      "allSourceFramesShown": true,
+      "sourceWidth": 1920,
+      "sourceHeight": 540,
+      "sourceFPS": 24.0
+    },
+    {
+      "kind": "comparison",
+      "label": "4-WAY / BLENDER + WAN VACE + H3 + LTX",
+      "filename": "compare_4way_blender_wan_h3_ltx.mp4",
+      "startSeconds": 100.58333333333333,
+      "endSeconds": 105.58333333333333,
+      "sourceFirstFrame": 0,
+      "sourceLastFrame": 119,
+      "sourceFrames": 120,
+      "shownFrames": 120,
+      "allSourceFramesShown": true,
+      "sourceWidth": 1920,
+      "sourceHeight": 1080,
+      "sourceFPS": 24.0
+    }
+  ],
+  "detailInserts": [
+    {
+      "label": "BLENDER",
+      "sourceFrame": 119,
+      "targetFrame": 119,
+      "normalizedROI": [
+        0.375,
+        0.375,
+        0.25,
+        0.25
+      ],
+      "cropBeforeResize": true,
+      "frames": 144
+    },
+    {
+      "label": "WAN VACE",
+      "sourceFrame": 120,
+      "targetFrame": 120,
+      "normalizedROI": [
+        0.375,
+        0.375,
+        0.25,
+        0.25
+      ],
+      "cropBeforeResize": true,
+      "frames": 144
+    },
+    {
+      "label": "H3",
+      "sourceFrame": 123,
+      "targetFrame": 123,
+      "normalizedROI": [
+        0.375,
+        0.375,
+        0.25,
+        0.25
+      ],
+      "cropBeforeResize": true,
+      "frames": 144
+    },
+    {
+      "label": "LTX 2.3",
+      "sourceFrame": 120,
+      "targetFrame": 120,
+      "normalizedROI": [
+        0.375,
+        0.375,
+        0.25,
+        0.25
+      ],
+      "cropBeforeResize": true,
+      "frames": 144
+    },
+    {
+      "label": "RGB REFINER",
+      "sourceFrame": 120,
+      "targetFrame": 120,
+      "normalizedROI": [
+        0.375,
+        0.375,
+        0.25,
+        0.25
+      ],
+      "cropBeforeResize": true,
+      "frames": 144
+    }
+  ],
+  "delivery": "1920x1080 24 FPS review copy. Bars identify source resolution/FPS; separate DLSS files are 3840x2160. All full clips and comparison appendices preserve every frame; 2-way is letterboxed.",
+  "audio": "Silent"
+}

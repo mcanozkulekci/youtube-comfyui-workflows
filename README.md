@@ -31,7 +31,7 @@ Third-party workflow packs, purchased 3D assets, film or game footage and refere
 | 08 | [Blender Porsche to Photoreal Ad With Free AI](https://www.youtube.com/watch?v=FDzgmJDYEGc) | [videos/08-blender-porsche-night-ad](videos/08-blender-porsche-night-ad/README.md) - H3 Ref2VA inserts, RIFE, DLSS 4K, prompts, Blender car rig |
 | 09 | [I Turned a Blender Cafe Into a Real Shot With MiniMax H3](https://www.youtube.com/watch?v=xqRHKUBqsD8) | [videos/09-blender-cafe-minimax-h3](videos/09-blender-cafe-minimax-h3/README.md) - credits and our Motion Context settings |
 | 10 | [Blender Depth to Cinematic Video with LTX-2.5](https://www.youtube.com/watch?v=EFw5H5F1aJY) | [videos/10-ltx-depth-control-tutorial](videos/10-ltx-depth-control-tutorial/README.md) - the two input files, the depth-range fix, starter settings, review checklist |
-| 11 | [Claude + Blender + Free Local AI: Full Film Workflow](https://www.youtube.com/watch?v=8F9heez6xMQ) | [videos/11-claude-blender-full-film-workflow](videos/11-claude-blender-full-film-workflow/README.md) - the stage scripts Claude wrote, prompts, settings and GPU times |
+| 11 | [Claude + Blender + Free Local AI: Full Film Workflow](https://www.youtube.com/watch?v=8F9heez6xMQ) | [videos/11-claude-blender-full-film-workflow](videos/11-claude-blender-full-film-workflow/README.md) - the stage scripts Claude wrote, the ComfyUI graphs (Wan VACE smoke, H3 people, RTX VSR 4K), prompts, settings and GPU times |
 
 | Start here | What you get |
 |---|---|

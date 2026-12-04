@@ -18,6 +18,25 @@ Rule of thumb from the project: if something must match the previous shot exactl
 
 - [`scripts/`](scripts): the stage scripts Claude wrote for the grey previz, in run order. Paths are replaced by `<PROJECT>` and `<SOURCE_PACK>`.
 - [`prompts.md`](prompts.md): the smoke prompt and refine settings, the H3 settings and the prompt phrases that fixed shots, Cycles and finishing settings.
+- [`workflows/`](workflows): the ComfyUI graphs the final film used, exported from the actual runs (API format).
+
+## ComfyUI workflows
+
+| Graph | Used for | Settings |
+|---|---|---|
+| [`smoke_wan_vace_refine/vace_smoke_refine_crash.api.json`](workflows/smoke_wan_vace_refine/vace_smoke_refine_crash.api.json) | Smoke on the Cycles car shots | Wan 2.2 VACE-Fun A14B Q4_K_M (low-noise model only), 832x352, 81 frames, the guide video is the start latent, euler/simple steps 11-20 of 20, cfg 3.5, shift 8, seed 7. 310 s on this chunk |
+| [`h3_people_ref2va/h3_driver_a_drive.api.json`](workflows/h3_people_ref2va/h3_driver_a_drive.api.json) | One driver, three references (face, outfit, Cycles still of the place) | MiniMax H3 Singularity Ref2VA pruned v1.3 int8 + turbo v4 step600 EMA (1.0) + People LoRA (0.8), 1280x544, 124 frames, T8 dual-clock sampler 8 steps, shift 12/3, beta, no control video |
+| [`h3_people_ref2va/h3_two_drivers_faceoff.api.json`](workflows/h3_people_ref2va/h3_two_drivers_faceoff.api.json) | Two drivers, five references | Same as above |
+| [`rtx_vsr_4k/rtx_vsr_x3.api.json`](workflows/rtx_vsr_4k/rtx_vsr_x3.api.json) | 720p to 4K | RTX Video Super Resolution, ULTRA, x3, run on 25-frame chunks |
+
+Inputs you make yourself:
+
+- Smoke: `smoke/guide_mask.mkv` is the smoke coverage rendered in Blender as soft transparent spheres, thresholded to black and white (white = smoke may appear). `smoke/guide_color.mkv` is the clean Cycles shot (no volumes) with rough grey-white smoke painted in where the mask has coverage; VACE needs the smoke in the guide, a clean plate gives a mask repainted without smoke. The graph starts from this guide (vid2vid refine), and the result was composited back over the clean shot by smoke density. The film used the same graph on all 11 smoke chunks; only the two input videos and the frame count changed.
+- H3: `refs/driver_*_face_front.jpg` and `refs/driver_*_outfit.png` are pictures of your own person, `refs/cycles_plate_*.png` are Cycles stills of the exact car and place. In the prompts the character names are replaced by Driver A / Driver B and the face descriptions by a placeholder; write your own.
+
+Custom nodes: ComfyUI-GGUF (`UnetLoaderGGUF`), the MiniMax H3 T8 sampler pack (`MiniMaxH3DualClockSamplerT8`), VideoHelperSuite (`VHS_VideoCombine`) and a node pack that provides `RTXVideoSuperResolution` (needs an RTX card). The H3 recipe mirrors the "God Tier" setting of Prompt Mastery's free Best MiniMax H3 Realistic Skin Workflow (https://www.youtube.com/@PromptMastery); credit to Prompt Mastery, drbaph (EMA-600), fal (People LoRA) and T8mars (H3 T8 sampler). Model weights are not included.
+
+These are API-format graphs, so they open in ComfyUI as a flat node list without groups or layout. They were run on one RTX 5070 Ti with 16 GB.
 
 | Script | What it does |
 |---|---|

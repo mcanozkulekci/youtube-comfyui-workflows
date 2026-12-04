@@ -1,0 +1,41 @@
+{
+ "1": {
+  "class_type": "LoadVideo",
+  "inputs": {
+   "file": "film/chunk_720p.mkv"
+  }
+ },
+ "2": {
+  "class_type": "GetVideoComponents",
+  "inputs": {
+   "video": [
+    "1",
+    0
+   ]
+  }
+ },
+ "3": {
+  "class_type": "RTXVideoSuperResolution",
+  "inputs": {
+   "images": [
+    "2",
+    0
+   ],
+   "quality": "ULTRA",
+   "strength": 1.0,
+   "image_encoding": "8-bit RGB",
+   "resize_type": "scale by multiplier",
+   "resize_type.scale": 3.0
+  }
+ },
+ "4": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "3",
+    0
+   ],
+   "filename_prefix": "film/chunk_4k/f"
+  }
+ }
+}

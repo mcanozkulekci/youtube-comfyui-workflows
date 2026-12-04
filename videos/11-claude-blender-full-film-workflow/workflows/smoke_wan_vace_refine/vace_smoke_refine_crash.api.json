@@ -1,0 +1,201 @@
+{
+ "unet_lo": {
+  "class_type": "UnetLoaderGGUF",
+  "inputs": {
+   "unet_name": "Wan2.2-VACE-Fun-A14B-low-noise-Q4_K_M.gguf"
+  }
+ },
+ "ms_lo": {
+  "class_type": "ModelSamplingSD3",
+  "inputs": {
+   "model": [
+    "unet_lo",
+    0
+   ],
+   "shift": 8.0
+  }
+ },
+ "clip": {
+  "class_type": "CLIPLoader",
+  "inputs": {
+   "clip_name": "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+   "type": "wan",
+   "device": "default"
+  }
+ },
+ "pos": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "text": "Extremely thick, dense white tyre smoke and grey dust in live-action motorsport film footage under an overcast sky: huge billowing clouds rolling low over the race track, soft volumetric light, wispy turbulent edges, drifting slowly in the wind, realistic.",
+   "clip": [
+    "clip",
+    0
+   ]
+  }
+ },
+ "neg": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "text": "fire, flames, explosion, sparks shower, cartoon, painting, CGI look, blurry car, deformed car, melted metal, extra car, people, text, watermark, colour shift, flicker, frame jump, thin smoke, clear air",
+   "clip": [
+    "clip",
+    0
+   ]
+  }
+ },
+ "vae": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "wan_2.1_vae.safetensors"
+  }
+ },
+ "cv": {
+  "class_type": "LoadVideo",
+  "inputs": {
+   "file": "smoke/guide_color.mkv"
+  }
+ },
+ "cvc": {
+  "class_type": "GetVideoComponents",
+  "inputs": {
+   "video": [
+    "cv",
+    0
+   ]
+  }
+ },
+ "mv": {
+  "class_type": "LoadVideo",
+  "inputs": {
+   "file": "smoke/guide_mask.mkv"
+  }
+ },
+ "mvc": {
+  "class_type": "GetVideoComponents",
+  "inputs": {
+   "video": [
+    "mv",
+    0
+   ]
+  }
+ },
+ "mask": {
+  "class_type": "ImageToMask",
+  "inputs": {
+   "image": [
+    "mvc",
+    0
+   ],
+   "channel": "red"
+  }
+ },
+ "vace": {
+  "class_type": "WanVaceToVideo",
+  "inputs": {
+   "positive": [
+    "pos",
+    0
+   ],
+   "negative": [
+    "neg",
+    0
+   ],
+   "vae": [
+    "vae",
+    0
+   ],
+   "width": 832,
+   "height": 352,
+   "length": 81,
+   "batch_size": 1,
+   "strength": 1.0,
+   "control_video": [
+    "cvc",
+    0
+   ],
+   "control_masks": [
+    "mask",
+    0
+   ]
+  }
+ },
+ "enc": {
+  "class_type": "VAEEncode",
+  "inputs": {
+   "pixels": [
+    "cvc",
+    0
+   ],
+   "vae": [
+    "vae",
+    0
+   ]
+  }
+ },
+ "ks_lo": {
+  "class_type": "KSamplerAdvanced",
+  "inputs": {
+   "model": [
+    "ms_lo",
+    0
+   ],
+   "add_noise": "enable",
+   "noise_seed": 7,
+   "steps": 20,
+   "cfg": 3.5,
+   "sampler_name": "euler",
+   "scheduler": "simple",
+   "positive": [
+    "vace",
+    0
+   ],
+   "negative": [
+    "vace",
+    1
+   ],
+   "latent_image": [
+    "enc",
+    0
+   ],
+   "start_at_step": 11,
+   "end_at_step": 10000,
+   "return_with_leftover_noise": "disable"
+  }
+ },
+ "trimlat": {
+  "class_type": "TrimVideoLatent",
+  "inputs": {
+   "samples": [
+    "ks_lo",
+    0
+   ],
+   "trim_amount": [
+    "vace",
+    3
+   ]
+  }
+ },
+ "dec": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "trimlat",
+    0
+   ],
+   "vae": [
+    "vae",
+    0
+   ]
+  }
+ },
+ "save": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "dec",
+    0
+   ],
+   "filename_prefix": "smoke/refined/f"
+  }
+ }
+}

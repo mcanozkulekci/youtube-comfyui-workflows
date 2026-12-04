@@ -1,0 +1,234 @@
+{
+ "m_unet": {
+  "class_type": "UNETLoader",
+  "inputs": {
+   "unet_name": "h3\\Minimax-h3_Singularity_ref2va_Pruned_v1.3_int8.safetensors",
+   "weight_dtype": "default"
+  }
+ },
+ "m_ema": {
+  "class_type": "LoraLoaderModelOnly",
+  "inputs": {
+   "model": [
+    "m_unet",
+    0
+   ],
+   "lora_name": "h3\\minimax_h3_turbo_v4_step600_ema_pruned_comfyui.safetensors",
+   "strength_model": 1.0
+  }
+ },
+ "m_people": {
+  "class_type": "LoraLoaderModelOnly",
+  "inputs": {
+   "model": [
+    "m_ema",
+    0
+   ],
+   "lora_name": "h3\\minimax-h3-people.safetensors",
+   "strength_model": 0.8
+  }
+ },
+ "m_clip": {
+  "class_type": "CLIPLoader",
+  "inputs": {
+   "clip_name": "h3\\qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+   "type": "minimax",
+   "device": "default"
+  }
+ },
+ "m_vvae": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "h3\\minimax_h3_video_vae_fp16.safetensors"
+  }
+ },
+ "m_avae": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "h3\\minimax_h3_audio_vae_fp32.safetensors"
+  }
+ },
+ "r_0": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "refs/driver_a_face_front.jpg"
+  }
+ },
+ "r_1": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "refs/driver_a_outfit.png"
+  }
+ },
+ "r_2": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "refs/driver_b_face_front.jpg"
+  }
+ },
+ "r_3": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "refs/driver_b_outfit.png"
+  }
+ },
+ "r_4": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "refs/cycles_plate_start_grid.png"
+  }
+ },
+ "s_ref": {
+  "class_type": "MiniMaxH3ReferenceToVideo",
+  "inputs": {
+   "clip": [
+    "m_clip",
+    0
+   ],
+   "vae": [
+    "m_vvae",
+    0
+   ],
+   "audio_vae": [
+    "m_avae",
+    0
+   ],
+   "prompt": "On the start grid of <Picture 5>, Driver A stands beside the silver GT3 and Driver B beside the dark graphite GT3 R a few metres away. They look at each other across the gap; Driver B gives a short nod, Driver A answers with a faint confident smile. Slow push-in from the front at eye height between the cars, thin smoke drifting low over the asphalt.\n\nDriver A is the man from <Picture 1> and <Picture 2> — <describe your person: age, hair, beard, eyes>; exactly the outfit of the full-body picture: a rust-orange Oxford button-up shirt with the sleeves rolled to mid-forearm, navy chinos and brown low ankle boots; no helmet, no cap, no jewellery. Driver B is the man from <Picture 3> and <Picture 4> — <describe your person: age, hair, beard, eyes>; exactly the outfit of the full-body picture: an unbuttoned cobalt-blue cotton overshirt over a plain white crew-neck t-shirt, charcoal straight-leg chinos and clean white low-top sneakers; no helmet, no cap, no jewellery. The cars look exactly like the cars in the circuit pictures: a silver Porsche 911 GT3 with a black rear wing and red brake calipers (Driver A's car) and a dark graphite-grey, almost black Porsche 911 GT3 R race car with a tall rear wing and roll cage (Driver B's car).\n\nThe action starts from the very first frame; nobody stands still at the start. Realistic cinematic automotive film shot on an anamorphic 2.39:1 widescreen cinema camera: shallow depth of field, natural motion blur, subtle handheld or gimbal movement. Same look as the circuit pictures: broken grey overcast sky, soft low daylight, cool desaturated palette with slightly teal shadows, real skin and fabric texture, sharp faces and hands. All pictures are references only: never show a studio portrait, a grey backdrop or a still photo; every frame is at the race circuit. Only the people named here; no helmets, no other drivers, no crew, no spectators close by, no readable text or logos. Sound: engines, tyres, wind and footsteps only; no speech, no music.",
+   "width": 1280,
+   "height": 544,
+   "length": 124,
+   "ref_image_size": "max",
+   "ref_images.ref_image_0": [
+    "r_0",
+    0
+   ],
+   "ref_images.ref_image_1": [
+    "r_1",
+    0
+   ],
+   "ref_images.ref_image_2": [
+    "r_2",
+    0
+   ],
+   "ref_images.ref_image_3": [
+    "r_3",
+    0
+   ],
+   "ref_images.ref_image_4": [
+    "r_4",
+    0
+   ]
+  }
+ },
+ "s_t8": {
+  "class_type": "MiniMaxH3DualClockSamplerT8",
+  "inputs": {
+   "model": [
+    "m_people",
+    0
+   ],
+   "av_latent": [
+    "s_ref",
+    1
+   ],
+   "steps": 8,
+   "shift_video": 12.0,
+   "shift_audio": 3.0,
+   "sampler_name": "dual_clock_euler",
+   "scheduler": "beta"
+  }
+ },
+ "s_guider": {
+  "class_type": "BasicGuider",
+  "inputs": {
+   "model": [
+    "s_t8",
+    0
+   ],
+   "conditioning": [
+    "s_ref",
+    0
+   ]
+  }
+ },
+ "s_noise": {
+  "class_type": "RandomNoise",
+  "inputs": {
+   "noise_seed": 2026113105
+  }
+ },
+ "s_sample": {
+  "class_type": "SamplerCustomAdvanced",
+  "inputs": {
+   "noise": [
+    "s_noise",
+    0
+   ],
+   "guider": [
+    "s_guider",
+    0
+   ],
+   "sampler": [
+    "s_t8",
+    1
+   ],
+   "sigmas": [
+    "s_t8",
+    2
+   ],
+   "latent_image": [
+    "s_ref",
+    1
+   ]
+  }
+ },
+ "o_dec": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "s_sample",
+    1
+   ],
+   "vae": [
+    "m_vvae",
+    0
+   ]
+  }
+ },
+ "o_adec": {
+  "class_type": "VAEDecodeAudio",
+  "inputs": {
+   "samples": [
+    "s_sample",
+    1
+   ],
+   "vae": [
+    "m_avae",
+    0
+   ]
+  }
+ },
+ "o_save": {
+  "class_type": "VHS_VideoCombine",
+  "inputs": {
+   "images": [
+    "o_dec",
+    0
+   ],
+   "audio": [
+    "o_adec",
+    0
+   ],
+   "frame_rate": 24,
+   "loop_count": 0,
+   "filename_prefix": "h3/two_drivers_faceoff",
+   "format": "video/h264-mp4",
+   "pix_fmt": "yuv420p",
+   "crf": 14,
+   "save_metadata": false,
+   "trim_to_audio": false,
+   "pingpong": false,
+   "save_output": true
+  }
+ }
+}

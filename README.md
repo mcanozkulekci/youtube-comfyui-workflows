@@ -15,7 +15,7 @@ The part that does the work for you (a runner that checks your inputs and runs t
 - [LTX Depth Control for Blender & ComfyUI](https://agensi.io/skills/ltx-depth-control-for-blender-comfyui)
 - [Render Saga AI Cinematic VFX Bundle](https://www.agensi.io/bundles/render-saga-ai-cinematic-vfx-bundle)
 
-Third-party workflow packs, purchased 3D assets, film or game footage and reference photos of people are never stored here. Where a video used them, its folder links to the source instead.
+Purchased 3D assets, film or game footage and reference photos of people are never stored here. Third-party workflow packs are linked at their source instead of copied; the one exception is video 12, which includes MDMZ's H3 Character Swap graph with full credit and links to his original.
 
 ## Videos in this repository
 
@@ -32,6 +32,7 @@ Third-party workflow packs, purchased 3D assets, film or game footage and refere
 | 09 | [I Turned a Blender Cafe Into a Real Shot With MiniMax H3](https://www.youtube.com/watch?v=xqRHKUBqsD8) | [videos/09-blender-cafe-minimax-h3](videos/09-blender-cafe-minimax-h3/README.md) - credits and our Motion Context settings |
 | 10 | [Blender Depth to Cinematic Video with LTX-2.5](https://www.youtube.com/watch?v=EFw5H5F1aJY) | [videos/10-ltx-depth-control-tutorial](videos/10-ltx-depth-control-tutorial/README.md) - the two input files, the depth-range fix, starter settings, review checklist |
 | 11 | [Claude + Blender + Free Local AI: Full Film Workflow](https://www.youtube.com/watch?v=8F9heez6xMQ) | [videos/11-claude-blender-full-film-workflow](videos/11-claude-blender-full-film-workflow/README.md) - the stage scripts Claude wrote, the ComfyUI graphs (Wan VACE smoke, H3 people, RTX VSR 4K), prompts, settings and GPU times |
+| 12 | [I Put Myself in the Avengers: Doomsday Trailer](https://www.youtube.com/watch?v=U85xhNotCe8) | [videos/12-avengers-doomsday-recast](videos/12-avengers-doomsday-recast/README.md) - MDMZ's H3 Character Swap graph (credited), our speech/silent-shot rules and the fixes for lightning cuts and shot ends |
 
 | Start here | What you get |
 |---|---|
